@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Macro Chart Book</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./output.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1804f2cdb3f0f674c3662170549eba48.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="assets/plotly.min.js"></script>
+<script>
+// Plotly charts in hidden tabs render at the wrong width; redraw them when a tab opens.
+document.addEventListener("shown.bs.tab", () => window.dispatchEvent(new Event("resize")));
+window.addEventListener("load", () => document.querySelectorAll(".mb-card-fig .js-plotly-plot")
+  .forEach(el => Plotly.Plots.resize(el)));
+</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Overview</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Macro Chart Book</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labor</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./prices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cycles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cycles</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#latest-readings" id="toc-latest-readings" class="nav-link active" data-scroll-target="#latest-readings">Latest readings</a></li>
+  <li><a href="#how-to-read-a-series" id="toc-how-to-read-a-series" class="nav-link" data-scroll-target="#how-to-read-a-series">How to read a series</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Macro Chart Book</h1>
+<p class="subtitle lead">A companion to the Macro Dashboard: the history behind each number</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p class="mb-vintage">
+Data: FRED API, fetched 2026-12-05 21:01 UTC. Shaded bars mark NBER recessions.
+</p>
+<p>Pick a section to explore. Each card shows the last 10 years of one headline series, with recessions shaded.</p>
+<div class="mb-cards">
+<a class="mb-card" href="output.html"><div class="mb-card-title">Output</div><div class="mb-card-fig"><div style="height:110px; width:100%;">                            <div id="98bca120-b4a3-448f-89b2-4231f3f7243b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("98bca120-b4a3-448f-89b2-4231f3f7243b")) {                    Plotly.newPlot(                        "98bca120-b4a3-448f-89b2-4231f3f7243b",                        [{"marker":{"color":"#257de0"},"x":["2016-10-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-10-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-10-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-10-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-10-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-10-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-10-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-10-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-10-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-10-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"7FG4HoXrAUBcj8L1KFz\u002fPxSuR+F6FAJAhetRuB6FCUBSuB6F61ESQFK4HoXrUQpAH4XrUbgeAUApXI\u002fC9SgEQD0K16NwPeI\u002fKVyPwvUoBEAK16NwPQoLQArXo3A9ChNAFK5H4XoUBkCkcD0K16MUwHsUrkfh+jvArkfhehRuQUBxPQrXo3ASQMP1KFyPwhhAmpmZmZmZHEBI4XoUrkcJQEjhehSuRxtAKVyPwvUo8L\u002fsUbgehevhP8P1KFyPwgVArkfhehSuBUDNzMzMzMwKQFyPwvUoXAFAH4XrUbgeEkAK16NwPQoNQArXo3A9Cvc\u002fpHA9CtejDEAzMzMzMzMJQDMzMzMzMwNA7FG4HoXrwT8UrkfhehQQQArXo3A9Cg9A4XoUrkfhyj\u002fsUbgehesDQMP1KFyPwgFAH4XrUbgeEUA="},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"rgba(120,120,120,0.16)","layer":"below","line":{"width":0},"type":"rect","x0":"2020-02-01T00:00:00","x1":"2020-04-30T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"margin":{"l":0,"r":0,"t":4,"b":0},"height":110,"showlegend":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.2,"xaxis":{"visible":false},"yaxis":{"visible":false,"range":[-6.18932639552557,8.824657836380542]}},                        {"staticPlot": true, "responsive": true, "displayModeBar": false}                    )                };            </script>        </div></div><div class="mb-card-stat"><b>4.3%</b> Real GDP<br><span>% q/q, annualized, 2026 Q3</span></div><div class="mb-card-desc">GDP, spending, production, investment and housing</div></a>
+<a class="mb-card" href="labor.html"><div class="mb-card-title">Labor</div><div class="mb-card-fig"><div style="height:110px; width:100%;">                            <div id="bd01eef7-0a39-47b2-9e5b-7cd374db7cc5" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("bd01eef7-0a39-47b2-9e5b-7cd374db7cc5")) {                    Plotly.newPlot(                        "bd01eef7-0a39-47b2-9e5b-7cd374db7cc5",                        [{"line":{"color":"#257de0","width":2},"mode":"lines","x":["2016-12-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-02-01T00:00:00.000000","2026-03-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-05-01T00:00:00.000000","2026-06-01T00:00:00.000000","2026-07-01T00:00:00.000000","2026-08-01T00:00:00.000000","2026-09-01T00:00:00.000000","2026-10-01T00:00:00.000000","2026-11-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"zczMzMzMEkDNzMzMzMwSQGZmZmZmZhJAmpmZmZmZEUCamZmZmZkRQJqZmZmZmRFAMzMzMzMzEUAzMzMzMzMRQJqZmZmZmRFAMzMzMzMzEUDNzMzMzMwQQM3MzMzMzBBAZmZmZmZmEEAAAAAAAAAQQGZmZmZmZhBAAAAAAAAAEEAAAAAAAAAQQGZmZmZmZg5AAAAAAAAAEEBmZmZmZmYOQGZmZmZmZg5AmpmZmZmZDUBmZmZmZmYOQGZmZmZmZg5AMzMzMzMzD0AAAAAAAAAQQGZmZmZmZg5AZmZmZmZmDkCamZmZmZkNQM3MzMzMzAxAzczMzMzMDECamZmZmZkNQM3MzMzMzAxAAAAAAAAADEDNzMzMzMwMQM3MzMzMzAxAzczMzMzMDEDNzMzMzMwMQAAAAAAAAAxAmpmZmZmZEUCamZmZmZktQGZmZmZmZipAAAAAAAAAJkBmZmZmZmYkQM3MzMzMzCBAMzMzMzMzH0CamZmZmZkbQM3MzMzMzBpAzczMzMzMGkCamZmZmZkZQM3MzMzMzBhAZmZmZmZmGEBmZmZmZmYYQDMzMzMzMxdAmpmZmZmZF0CamZmZmZkVQGZmZmZmZhRAzczMzMzMEkAAAAAAAAASQGZmZmZmZhBAMzMzMzMzD0AAAAAAAAAQQDMzMzMzMw9AmpmZmZmZDUCamZmZmZkNQM3MzMzMzAxAzczMzMzMDEAAAAAAAAAMQM3MzMzMzAxAAAAAAAAADEDNzMzMzMwMQM3MzMzMzAxAAAAAAAAADEAAAAAAAAAMQM3MzMzMzAxAAAAAAAAADEAzMzMzMzMLQM3MzMzMzAxAzczMzMzMDEAAAAAAAAAMQJqZmZmZmQ1AmpmZmZmZDUAzMzMzMzMPQJqZmZmZmQ1AZmZmZmZmDkCamZmZmZkNQDMzMzMzMw9AMzMzMzMzD0AzMzMzMzMPQDMzMzMzMw9AZmZmZmZmEEDNzMzMzMwQQM3MzMzMzBBAZmZmZmZmEEBmZmZmZmYQQM3MzMzMzBBAZmZmZmZmEEAAAAAAAAAQQM3MzMzMzBBAzczMzMzMEEDNzMzMzMwQQDMzMzMzMxFAZmZmZmZmEEAzMzMzMzMRQDMzMzMzMxFAmpmZmZmZEUAAAAAAAAASQJqZmZmZmRFAMzMzMzMzEUCamZmZmZkRQDMzMzMzMxFAMzMzMzMzEUAzMzMzMzMRQM3MzMzMzBBAZmZmZmZmEEBmZmZmZmYQQM3MzMzMzBBAZmZmZmZmEEAAAAAAAAAQQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"rgba(120,120,120,0.16)","layer":"below","line":{"width":0},"type":"rect","x0":"2020-02-01T00:00:00","x1":"2020-04-30T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"margin":{"l":0,"r":0,"t":4,"b":0},"height":110,"showlegend":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.2,"xaxis":{"visible":false},"yaxis":{"visible":false,"range":[2.640800000000002,10.087199999999987]}},                        {"staticPlot": true, "responsive": true, "displayModeBar": false}                    )                };            </script>        </div></div><div class="mb-card-stat"><b>4.0%</b> Unemployment rate<br><span>%, Nov 2026</span></div><div class="mb-card-desc">Payrolls, unemployment, participation, JOLTS, claims</div></a>
+<a class="mb-card" href="prices.html"><div class="mb-card-title">Prices</div><div class="mb-card-fig"><div style="height:110px; width:100%;">                            <div id="bbeae88b-8331-45cd-a771-4448e80f37c4" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("bbeae88b-8331-45cd-a771-4448e80f37c4")) {                    Plotly.newPlot(                        "bbeae88b-8331-45cd-a771-4448e80f37c4",                        [{"line":{"color":"#257de0","width":2},"mode":"lines","x":["2016-11-01T00:00:00.000000","2016-12-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-12-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-02-01T00:00:00.000000","2026-03-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-05-01T00:00:00.000000","2026-06-01T00:00:00.000000","2026-07-01T00:00:00.000000","2026-08-01T00:00:00.000000","2026-09-01T00:00:00.000000","2026-10-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"MzMzMzMzAUCamZmZmZkBQAAAAAAAAAJA7FG4HoXrAUBmZmZmZmYAQGZmZmZmZv4\u002f16NwPQrX+z8zMzMzMzP7P+F6FK5H4fo\u002fj8L1KFyP+j+amZmZmZn5Pylcj8L1KPw\u002f16NwPQrX+z9SuB6F61H8Pz0K16NwPf4\u002fFK5H4XoU\u002fj\u002f2KFyPwvUAQDMzMzMzMwFAKVyPwvUoAkAAAAAAAAACQClcj8L1KAJA9ihcj8L1AECamZmZmZkBQArXo3A9CgFAw\u002fUoXI\u002fCAUAAAAAAAAACQHE9CtejcAFAH4XrUbgeAUCPwvUoXI8AQLgehetRuABAhetRuB6F\u002fz+PwvUoXI8AQFyPwvUoXAFAj8L1KFyPAkCkcD0K16MCQLgehetRuAJAzczMzMzMAkBSuB6F61ECQD0K16NwPQJA9ihcj8L1AkDNzMzMzMwAQOF6FK5H4fY\u002fhetRuB6F8z\u002fhehSuR+HyP\u002fYoXI\u002fC9fg\u002fhetRuB6F+z+F61G4HoX7Pz0K16NwPfo\u002fuB6F61G4+j\u002fsUbgehev5PxSuR+F6FPY\u002fexSuR+F69D9mZmZmZmb6P9ejcD0K1wdAUrgehetRDkDD9Shcj8IRQNejcD0K1xBAhetRuB6FD0AAAAAAAAAQQFyPwvUoXBJA4XoUrkfhE0D2KFyPwvUVQDMzMzMzMxhA16NwPQrXGUDsUbgehesZQKRwPQrXoxhAH4XrUbgeGECkcD0K16MXQJqZmZmZmRdAKVyPwvUoGUB7FK5H4XoaQClcj8L1KBlA4XoUrkfhF0DD9Shcj8IWQClcj8L1KBZAAAAAAAAAFkBI4XoUrkcWQArXo3A9ChZAXI\u002fC9ShcFUBmZmZmZmYTQM3MzMzMzBJAmpmZmZmZEUCF61G4HoUQQB+F61G4HhBAFK5H4XoUEEBcj8L1KFwPQOF6FK5H4Q5AFK5H4XoUDkCPwvUoXI8OQArXo3A9Cg1AH4XrUbgeC0ApXI\u002fC9SgKQNejcD0K1wlAUrgehetRCkA9CtejcD0KQGZmZmZmZgpAUrgehetRCkCuR+F6FK4JQD0K16NwPQpAH4XrUbgeCUB7FK5H4XoGQD0K16NwPQZAKVyPwvUoBkBI4XoUrkcHQGZmZmZmZghA4XoUrkfhCEApXI\u002fC9SgIQLgehetRuAZAmpmZmZmZB0DXo3A9CtcFQFyPwvUoXAVA7FG4HoXrB0CuR+F6FK4HQHsUrkfhegZAUrgehetRBkAUrkfhehQGQFK4HoXrUQZA9ihcj8L1BkA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"rgba(120,120,120,0.16)","layer":"below","line":{"width":0},"type":"rect","x0":"2020-02-01T00:00:00","x1":"2020-04-30T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"margin":{"l":0,"r":0,"t":4,"b":0},"height":110,"showlegend":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.2,"xaxis":{"visible":false},"yaxis":{"visible":false,"range":[0.6712582655579429,7.0233940837140025]}},                        {"staticPlot": true, "responsive": true, "displayModeBar": false}                    )                };            </script>        </div></div><div class="mb-card-stat"><b>2.9%</b> Core CPI<br><span>% y/y, Oct 2026</span></div><div class="mb-card-desc">Consumer and producer prices, wages, expectations</div></a>
+<a class="mb-card" href="rates.html"><div class="mb-card-title">Rates</div><div class="mb-card-fig"><div style="height:110px; width:100%;">                            <div id="a75e1e72-6403-4660-a409-912689bc9b33" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a75e1e72-6403-4660-a409-912689bc9b33")) {                    Plotly.newPlot(                        "a75e1e72-6403-4660-a409-912689bc9b33",                        [{"line":{"color":"#257de0","width":2},"mode":"lines","x":["2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-02-01T00:00:00.000000","2026-03-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-05-01T00:00:00.000000","2026-06-01T00:00:00.000000","2026-07-01T00:00:00.000000","2026-08-01T00:00:00.000000","2026-09-01T00:00:00.000000","2026-10-01T00:00:00.000000","2026-11-01T00:00:00.000000","2026-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"cT0K16NwA0Bcj8L1KFwDQNejcD0K1wNAZmZmZmZmAkBmZmZmZmYCQIXrUbgehQFAj8L1KFyPAkCuR+F6FK4BQJqZmZmZmQFA4XoUrkfhAkDNzMzMzMwCQDMzMzMzMwNApHA9CtejBEDhehSuR+EGQLgehetRuAZA9ihcj8L1BkDXo3A9CtcHQEjhehSuRwdAH4XrUbgeB0AfhetRuB4HQAAAAAAAAAhAMzMzMzMzCUD2KFyPwvUIQKRwPQrXowZArkfhehSuBUBxPQrXo3AFQI\u002fC9ShcjwRAPQrXo3A9BEAzMzMzMzMDQI\u002fC9ShcjwBAexSuR+F6AEAUrkfhehT6PzMzMzMzM\u002fs\u002fXI\u002fC9Shc+z\u002f2KFyPwvX8P8P1KFyPwv0\u002fKVyPwvUo\u002fD8AAAAAAAD4P9ejcD0K1+s\u002fH4XrUbge5T9xPQrXo3DlP1yPwvUoXOc\u002f16NwPQrX4z\u002fNzMzMzMzkP8P1KFyPwuU\u002fSOF6FK5H6T\u002fXo3A9CtfrP8P1KFyPwu0\u002fSOF6FK5H8T8pXI\u002fC9Sj0P8P1KFyPwvk\u002fFK5H4XoU+j\u002fsUbgehev5P1K4HoXrUfg\u002fH4XrUbge9T97FK5H4Xr0P+xRuB6F6\u002fU\u002fSOF6FK5H+T\u002f2KFyPwvX4P1yPwvUoXPc\u002fKVyPwvUo\u002fD\u002fhehSuR+H+PwrXo3A9CgFAAAAAAAAABkAzMzMzMzMHQB+F61G4HglAMzMzMzMzB0AzMzMzMzMHQClcj8L1KAxA16NwPQrXD0AfhetRuB4PQPYoXI\u002fC9QxAPQrXo3A9DEAAAAAAAAAOQEjhehSuRw1ArkfhehSuC0CPwvUoXI8MQAAAAAAAAA5AMzMzMzMzD0CuR+F6FK4QQIXrUbgehRFAMzMzMzMzE0AAAAAAAAASQBSuR+F6FBBAPQrXo3A9EEDXo3A9CtcQQNejcD0K1xBAKVyPwvUoEkDsUbgehesRQD0K16NwPRFAAAAAAAAAEUD2KFyPwvUOQMP1KFyPwg1AZmZmZmZmEEBxPQrXo3ARQI\u002fC9ShcjxFAhetRuB6FEkDNzMzMzMwRQB+F61G4HhFAH4XrUbgeEUCuR+F6FK4RQIXrUbgehRFAj8L1KFyPEUAK16NwPQoRQHsUrkfhehBAPQrXo3A9EEBcj8L1KFwQQI\u002fC9ShcjxBA16NwPQrXEECF61G4HoUQQAAAAAAAABFASOF6FK5HEUDsUbgehesRQOF6FK5H4RFAZmZmZmZmEkC4HoXrUbgSQPYoXI\u002fC9RNAhetRuB6FFEDhehSuR+ETQEjhehSuRxRA"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"rgba(120,120,120,0.16)","layer":"below","line":{"width":0},"type":"rect","x0":"2020-02-01T00:00:00","x1":"2020-04-30T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"margin":{"l":0,"r":0,"t":4,"b":0},"height":110,"showlegend":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.2,"xaxis":{"visible":false},"yaxis":{"visible":false,"range":[0.048122398496241114,5.499682563909772]}},                        {"staticPlot": true, "responsive": true, "displayModeBar": false}                    )                };            </script>        </div></div><div class="mb-card-stat"><b>5.1%</b> 10-yr Treasury yield<br><span>%, Dec 2026</span></div><div class="mb-card-desc">Fed funds, Treasuries, mortgages, credit spreads</div></a>
+<a class="mb-card" href="cycles.html"><div class="mb-card-title">Cycles</div><div class="mb-card-fig"><div style="height:110px; width:100%;">                            <div id="1cde8211-4463-4955-b151-c56eddeac64e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1cde8211-4463-4955-b151-c56eddeac64e")) {                    Plotly.newPlot(                        "1cde8211-4463-4955-b151-c56eddeac64e",                        [{"marker":{"color":["#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#257de0","#f47230"]},"x":[0,1,2,3,4,5,6,7,8,9,10,11],"y":{"dtype":"i2","bdata":"LQAnABgAagAkADoADABcAHgASQCAAE8A"},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":0,"r":0,"t":4,"b":0},"height":110,"showlegend":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.2,"xaxis":{"visible":false},"yaxis":{"visible":false}},                        {"staticPlot": true, "responsive": true, "displayModeBar": false}                    )                };            </script>        </div></div><div class="mb-card-stat"><b>Month 79</b> of the expansion<br><span>median completed expansion: 58 months</span></div><div class="mb-card-desc">Recessions, expansions and how the economy moves through them</div></a>
+</div>
+<section id="latest-readings" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="latest-readings">Latest readings</h2>
+<p>Every series in the book. The z-score and percentile compare the latest reading with the series’ full history. Click a series to go to its charts.</p>
+<section id="output" class="level3">
+<h3 class="anchored" data-anchor-id="output"><a href="./output.html">Output</a></h3>
+<table class="dataframe table table-sm mb-table caption-top table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Series</th>
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">As of</th>
+<th data-quarto-table-cell-role="th">Latest</th>
+<th data-quarto-table-cell-role="th">Year ago</th>
+<th data-quarto-table-cell-role="th">10-yr avg.</th>
+<th data-quarto-table-cell-role="th">z-score</th>
+<th data-quarto-table-cell-role="th">Percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="output.html#rgdp">Real GDP</a></td>
+<td>% q/q, annualized</td>
+<td>2026 Q3</td>
+<td>4.28</td>
+<td>3.88</td>
+<td>2.81</td>
+<td>0.24</td>
+<td>68</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#rpce">Real PCE (quarterly)</a></td>
+<td>% q/q, annualized</td>
+<td>2026 Q3</td>
+<td>4.16</td>
+<td>3.66</td>
+<td>3.05</td>
+<td>0.19</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#rpce_m">Real PCE (monthly)</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>2.50</td>
+<td>2.49</td>
+<td>2.74</td>
+<td>0.11</td>
+<td>59</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#retail">Retail sales</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>6.82</td>
+<td>2.73</td>
+<td>5.17</td>
+<td>0.45</td>
+<td>79</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#rdpi">Real disposable personal income</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>1.61</td>
+<td>1.42</td>
+<td>2.74</td>
+<td>-0.59</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#psave">Personal saving rate</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>4.10</td>
+<td>4.90</td>
+<td>7.19</td>
+<td>-1.26</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#vehicles">Light vehicle sales</a></td>
+<td>Mil. units, SAAR</td>
+<td>Nov 2026</td>
+<td>16.21</td>
+<td>16.15</td>
+<td>16.29</td>
+<td>0.45</td>
+<td>63</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#indpro">Industrial production</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>1.66</td>
+<td>1.25</td>
+<td>0.46</td>
+<td>-0.17</td>
+<td>39</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#tcu">Capacity utilization</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>76.76</td>
+<td>76.54</td>
+<td>76.84</td>
+<td>-0.72</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#nonres">Nonresidential fixed investment</a></td>
+<td>% q/q, annualized</td>
+<td>2026 Q3</td>
+<td>16.07</td>
+<td>3.82</td>
+<td>5.19</td>
+<td>1.45</td>
+<td>96</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#resinv">Residential fixed investment</a></td>
+<td>% q/q, annualized</td>
+<td>2026 Q3</td>
+<td>-3.43</td>
+<td>-6.32</td>
+<td>0.91</td>
+<td>-0.23</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#coreorders">Core capital goods orders</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>12.63</td>
+<td>5.01</td>
+<td>4.51</td>
+<td>0.82</td>
+<td>87</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#houst">Housing starts</a></td>
+<td>Thous. units, SAAR</td>
+<td>Oct 2026</td>
+<td>1,309.00</td>
+<td>1,273.00</td>
+<td>1,375.67</td>
+<td>-0.32</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td><a href="output.html#permit">Building permits</a></td>
+<td>Thous. units, SAAR</td>
+<td>Oct 2026</td>
+<td>1,297.00</td>
+<td>1,418.00</td>
+<td>1,469.45</td>
+<td>-0.21</td>
+<td>41</td>
+</tr>
+<tr class="odd">
+<td><a href="output.html#nhs">New home sales</a></td>
+<td>Thous. units, SAAR</td>
+<td>Oct 2026</td>
+<td>701.00</td>
+<td>652.00</td>
+<td>680.98</td>
+<td>0.22</td>
+<td>66</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="labor" class="level3">
+<h3 class="anchored" data-anchor-id="labor"><a href="./labor.html">Labor</a></h3>
+<table class="dataframe table table-sm mb-table caption-top table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Series</th>
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">As of</th>
+<th data-quarto-table-cell-role="th">Latest</th>
+<th data-quarto-table-cell-role="th">Year ago</th>
+<th data-quarto-table-cell-role="th">10-yr avg.</th>
+<th data-quarto-table-cell-role="th">z-score</th>
+<th data-quarto-table-cell-role="th">Percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="labor.html#payems">Nonfarm payrolls</a></td>
+<td>Thous., m/m change</td>
+<td>Nov 2026</td>
+<td>-6.00</td>
+<td>41.00</td>
+<td>116.88</td>
+<td>-0.18</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#adp">ADP private employment</a></td>
+<td>Thous., m/m change</td>
+<td>Nov 2026</td>
+<td>76.00</td>
+<td>74.00</td>
+<td>113.06</td>
+<td>-0.24</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td><a href="labor.html#unrate">Unemployment rate</a></td>
+<td>%</td>
+<td>Nov 2026</td>
+<td>4.00</td>
+<td>4.40</td>
+<td>4.52</td>
+<td>-0.97</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#u6">U-6 underemployment rate</a></td>
+<td>%</td>
+<td>Nov 2026</td>
+<td>7.50</td>
+<td>8.10</td>
+<td>8.37</td>
+<td>-0.83</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td><a href="labor.html#civpart">Labor force participation rate</a></td>
+<td>%</td>
+<td>Nov 2026</td>
+<td>61.80</td>
+<td>62.50</td>
+<td>62.40</td>
+<td>-0.36</td>
+<td>39</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#epop">Employment-population ratio</a></td>
+<td>%</td>
+<td>Nov 2026</td>
+<td>59.30</td>
+<td>59.70</td>
+<td>59.58</td>
+<td>0.02</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td><a href="labor.html#jolts_open">JOLTS job openings rate</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>4.60</td>
+<td>4.30</td>
+<td>4.95</td>
+<td>0.73</td>
+<td>81</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#jolts_hire">JOLTS hires rate</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>3.40</td>
+<td>3.30</td>
+<td>3.81</td>
+<td>-0.70</td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td><a href="labor.html#jolts_sep">JOLTS total separations rate</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>3.30</td>
+<td>3.20</td>
+<td>3.72</td>
+<td>-0.53</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#icsa">Initial jobless claims</a></td>
+<td>Thous., SA</td>
+<td>Nov 2026</td>
+<td>181.00</td>
+<td>218.00</td>
+<td>359.44</td>
+<td>-0.75</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><a href="labor.html#ccsa">Continuing claims</a></td>
+<td>Thous., SA</td>
+<td>Nov 2026</td>
+<td>1,730.00</td>
+<td>1,943.00</td>
+<td>2,773.77</td>
+<td>-0.63</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><a href="labor.html#hours">Average weekly hours</a></td>
+<td>Hours</td>
+<td>Nov 2026</td>
+<td>34.40</td>
+<td>34.30</td>
+<td>34.45</td>
+<td>0.06</td>
+<td>35</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="prices" class="level3">
+<h3 class="anchored" data-anchor-id="prices"><a href="./prices.html">Prices</a></h3>
+<table class="dataframe table table-sm mb-table caption-top table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Series</th>
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">As of</th>
+<th data-quarto-table-cell-role="th">Latest</th>
+<th data-quarto-table-cell-role="th">Year ago</th>
+<th data-quarto-table-cell-role="th">10-yr avg.</th>
+<th data-quarto-table-cell-role="th">z-score</th>
+<th data-quarto-table-cell-role="th">Percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="prices.html#cpi">CPI</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>4.08</td>
+<td>3.02</td>
+<td>3.36</td>
+<td>0.19</td>
+<td>71</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#corecpi">Core CPI</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>2.87</td>
+<td>3.02</td>
+<td>3.16</td>
+<td>-0.32</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#pce">PCE price index</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>3.84</td>
+<td>2.66</td>
+<td>2.91</td>
+<td>0.23</td>
+<td>71</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#corepce">Core PCE price index</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>3.26</td>
+<td>2.70</td>
+<td>2.81</td>
+<td>0.01</td>
+<td>62</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#ppi">PPI final demand</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>6.52</td>
+<td>2.83</td>
+<td>3.55</td>
+<td>1.40</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#eci">Employment cost index: wages</a></td>
+<td>% y/y</td>
+<td>2026 Q3</td>
+<td>3.12</td>
+<td>3.58</td>
+<td>3.58</td>
+<td>0.27</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#ahe">Average hourly earnings</a></td>
+<td>% y/y</td>
+<td>Nov 2026</td>
+<td>2.97</td>
+<td>3.93</td>
+<td>3.91</td>
+<td>-0.16</td>
+<td>49</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#rahe">Real average hourly earnings</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>-0.64</td>
+<td>1.23</td>
+<td>0.99</td>
+<td>-1.13</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#csus">Case-Shiller national home prices</a></td>
+<td>% y/y</td>
+<td>Sep 2026</td>
+<td>2.09</td>
+<td>1.31</td>
+<td>6.53</td>
+<td>-0.40</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#mich">Michigan 1-yr inflation expectations</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>4.70</td>
+<td>4.60</td>
+<td>3.53</td>
+<td>0.67</td>
+<td>85</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#be10">10-yr breakeven inflation</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>2.15</td>
+<td>2.24</td>
+<td>2.13</td>
+<td>0.09</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#fwd5y5y">5-yr 5-yr forward inflation expectation</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>2.12</td>
+<td>2.21</td>
+<td>2.12</td>
+<td>-0.40</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#dollar">Nominal broad dollar index</a></td>
+<td>% y/y</td>
+<td>Nov 2026</td>
+<td>1.14</td>
+<td>-3.87</td>
+<td>0.71</td>
+<td>-0.00</td>
+<td>51</td>
+</tr>
+<tr class="even">
+<td><a href="prices.html#impprice">Import prices</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>9.23</td>
+<td>-0.07</td>
+<td>2.24</td>
+<td>1.20</td>
+<td>89</td>
+</tr>
+<tr class="odd">
+<td><a href="prices.html#expprice">Export prices</a></td>
+<td>% y/y</td>
+<td>Oct 2026</td>
+<td>13.01</td>
+<td>3.87</td>
+<td>3.40</td>
+<td>2.27</td>
+<td>95</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rates" class="level3">
+<h3 class="anchored" data-anchor-id="rates"><a href="./rates.html">Rates</a></h3>
+<table class="dataframe table table-sm mb-table caption-top table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Series</th>
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">As of</th>
+<th data-quarto-table-cell-role="th">Latest</th>
+<th data-quarto-table-cell-role="th">Year ago</th>
+<th data-quarto-table-cell-role="th">10-yr avg.</th>
+<th data-quarto-table-cell-role="th">z-score</th>
+<th data-quarto-table-cell-role="th">Percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="rates.html#dff">Effective federal funds rate</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>3.89</td>
+<td>3.72</td>
+<td>2.52</td>
+<td>-0.20</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td><a href="rates.html#dgs2">2-yr Treasury yield</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>4.85</td>
+<td>3.50</td>
+<td>2.65</td>
+<td>-0.03</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td><a href="rates.html#dgs5">5-yr Treasury yield</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>4.91</td>
+<td>3.70</td>
+<td>2.74</td>
+<td>-0.18</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td><a href="rates.html#dgs10">10-yr Treasury yield</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>5.07</td>
+<td>4.14</td>
+<td>2.97</td>
+<td>-0.25</td>
+<td>47</td>
+</tr>
+<tr class="odd">
+<td><a href="rates.html#mort30">30-yr fixed mortgage rate</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>7.21</td>
+<td>6.23</td>
+<td>5.04</td>
+<td>-0.15</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td><a href="rates.html#baa">Moody's Baa corporate yield</a></td>
+<td>%</td>
+<td>Dec 2026</td>
+<td>6.61</td>
+<td>5.90</td>
+<td>4.95</td>
+<td>-0.15</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td><a href="rates.html#term">10-yr minus 2-yr Treasury spread</a></td>
+<td>pp</td>
+<td>Dec 2026</td>
+<td>0.22</td>
+<td>0.64</td>
+<td>0.33</td>
+<td>-0.69</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td><a href="rates.html#credit">Baa minus 10-yr Treasury spread</a></td>
+<td>pp</td>
+<td>Dec 2026</td>
+<td>1.54</td>
+<td>1.75</td>
+<td>1.98</td>
+<td>-1.04</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td><a href="rates.html#mortspread">Mortgage minus 10-yr Treasury spread</a></td>
+<td>pp</td>
+<td>Dec 2026</td>
+<td>2.14</td>
+<td>2.05</td>
+<td>2.09</td>
+<td>0.73</td>
+<td>82</td>
+</tr>
+<tr class="even">
+<td><a href="rates.html#realffr">Real fed funds rate (core PCE)</a></td>
+<td>%</td>
+<td>Oct 2026</td>
+<td>0.62</td>
+<td>1.38</td>
+<td>-0.35</td>
+<td>-0.37</td>
+<td>38</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-read-a-series" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="how-to-read-a-series">How to read a series</h2>
+<p>Every series on the Output, Labor, Prices and Rates pages has the same tabs:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Level</strong></td>
+<td>The series as published, with NBER recessions shaded</td>
+</tr>
+<tr class="even">
+<td><strong>Transformed</strong></td>
+<td>The growth rate or change the statistics are computed on (named on the tab, e.g.&nbsp;“% y/y”)</td>
+</tr>
+<tr class="odd">
+<td><strong>Contributions</strong></td>
+<td>For aggregates with components: each component’s contribution to growth</td>
+</tr>
+<tr class="even">
+<td><strong>Moments</strong></td>
+<td>Mean, median, s.d., skew, kurtosis, range and AR(1) for the full sample, since 1985 and the last 10 and 5 years, plus the distribution with the latest reading marked</td>
+</tr>
+<tr class="odd">
+<td><strong>Rolling moments</strong></td>
+<td>5-year rolling mean, standard deviation and AR(1)</td>
+</tr>
+<tr class="even">
+<td><strong>ACF / PACF</strong></td>
+<td>Autocorrelation and partial autocorrelation</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-body" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./output.html" class="pagination-link" aria-label="Output">
+        <span class="nav-page-text">Output</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Macro Chart Book · <a href="https://www.linkedin.com/in/mike-aguilar-econ/">Mike Aguilar</a> · <a href="https://www.market-observatory.com">www.market-observatory.com</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Data: FRED, Federal Reserve Bank of St.&nbsp;Louis</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
