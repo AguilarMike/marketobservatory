@@ -1,0 +1,702 @@
+[
+  {
+    "objectID": "rates.html",
+    "href": "rates.html",
+    "title": "Rates",
+    "section": "",
+    "text": "Policy rate, the Treasury curve, mortgage and corporate yields, and the spreads between them. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#snapshot",
+    "href": "rates.html#snapshot",
+    "title": "Rates",
+    "section": "Snapshot",
+    "text": "Snapshot\nz-score and percentile compare the latest reading with the series’ full history.\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nEffective federal funds rate\n%\nDec 2026\n3.89\n3.72\n2.52\n-0.20\n45\n\n\n2-yr Treasury yield\n%\nDec 2026\n4.85\n3.50\n2.65\n-0.03\n53\n\n\n5-yr Treasury yield\n%\nDec 2026\n4.91\n3.70\n2.74\n-0.18\n47\n\n\n10-yr Treasury yield\n%\nDec 2026\n5.07\n4.14\n2.97\n-0.25\n47\n\n\n30-yr fixed mortgage rate\n%\nDec 2026\n7.21\n6.23\n5.04\n-0.15\n50\n\n\nMoody's Baa corporate yield\n%\nDec 2026\n6.61\n5.90\n4.95\n-0.15\n50\n\n\n10-yr minus 2-yr Treasury spread\npp\nDec 2026\n0.22\n0.64\n0.33\n-0.69\n26\n\n\nBaa minus 10-yr Treasury spread\npp\nDec 2026\n1.54\n1.75\n1.98\n-1.04\n9\n\n\nMortgage minus 10-yr Treasury spread\npp\nDec 2026\n2.14\n2.05\n2.09\n0.73\n82\n\n\nReal fed funds rate (core PCE)\n%\nOct 2026\n0.62\n1.38\n-0.35\n-0.37\n38",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#dff",
+    "href": "rates.html#dff",
+    "title": "Rates",
+    "section": "Effective federal funds rate",
+    "text": "Effective federal funds rate\n\nDFF · daily, shown as monthly averages · stats on % · latest 3.89 (Dec 2026), percentile 45\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1954-07\n870\n4.59\n4.23\n3.52\n1.09\n1.79\n0.05\n19.10\n0.99\n\n\nSince 1985\n1985-01\n504\n3.47\n3.63\n2.69\n0.25\n-1.05\n0.05\n9.85\n1.00\n\n\nLast 10 years\n2017-01\n120\n2.52\n2.30\n1.86\n0.11\n-1.43\n0.05\n5.33\n0.99\n\n\nLast 5 years\n2022-01\n60\n3.95\n4.33\n1.43\n-1.48\n1.65\n0.08\n5.33\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#dgs2",
+    "href": "rates.html#dgs2",
+    "title": "Rates",
+    "section": "2-yr Treasury yield",
+    "text": "2-yr Treasury yield\n\nDGS2 · daily, shown as monthly averages · stats on % · latest 4.85 (Dec 2026), percentile 53\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1976-06\n607\n4.96\n4.64\n3.64\n0.70\n0.06\n0.12\n16.46\n0.99\n\n\nSince 1985\n1985-01\n504\n3.84\n3.99\n2.64\n0.27\n-0.93\n0.12\n10.71\n1.00\n\n\nLast 10 years\n2017-01\n120\n2.65\n2.63\n1.60\n-0.20\n-1.32\n0.12\n5.07\n0.99\n\n\nLast 5 years\n2022-01\n60\n3.98\n4.17\n0.82\n-1.62\n3.40\n0.98\n5.07\n0.95\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#dgs5",
+    "href": "rates.html#dgs5",
+    "title": "Rates",
+    "section": "5-yr Treasury yield",
+    "text": "5-yr Treasury yield\n\nDGS5 · daily, shown as monthly averages · stats on % · latest 4.91 (Dec 2026), percentile 47\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1962-01\n780\n5.48\n5.16\n3.11\n0.68\n0.38\n0.27\n15.93\n0.99\n\n\nSince 1985\n1985-01\n504\n4.33\n4.18\n2.51\n0.39\n-0.67\n0.27\n11.52\n0.99\n\n\nLast 10 years\n2017-01\n120\n2.74\n2.80\n1.38\n-0.29\n-1.18\n0.27\n4.93\n0.99\n\n\nLast 5 years\n2022-01\n60\n3.88\n3.96\n0.67\n-1.49\n3.22\n1.54\n4.93\n0.93\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#dgs10",
+    "href": "rates.html#dgs10",
+    "title": "Rates",
+    "section": "10-yr Treasury yield",
+    "text": "10-yr Treasury yield\n\nDGS10 · daily, shown as monthly averages · stats on % · latest 5.07 (Dec 2026), percentile 47\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1962-01\n780\n5.80\n5.34\n2.92\n0.76\n0.41\n0.62\n15.32\n1.00\n\n\nSince 1985\n1985-01\n504\n4.80\n4.46\n2.36\n0.48\n-0.44\n0.62\n11.86\n0.99\n\n\nLast 10 years\n2017-01\n120\n2.97\n2.90\n1.26\n-0.20\n-1.16\n0.62\n5.13\n0.99\n\n\nLast 5 years\n2022-01\n60\n4.00\n4.19\n0.71\n-1.34\n2.09\n1.76\n5.13\n0.95\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#mort30",
+    "href": "rates.html#mort30",
+    "title": "Rates",
+    "section": "30-yr fixed mortgage rate",
+    "text": "30-yr fixed mortgage rate\n\nMORTGAGE30US · weekly · stats on % · latest 7.21 (Dec 2026), percentile 50\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1971-04\n2906\n7.68\n7.21\n3.17\n0.89\n0.73\n2.65\n18.63\n1.00\n\n\nSince 1985\n1985-01\n2188\n6.59\n6.49\n2.31\n0.46\n-0.37\n2.65\n13.29\n1.00\n\n\nLast 10 years\n2016-12\n522\n5.04\n4.62\n1.53\n0.02\n-1.54\n2.65\n7.79\n1.00\n\n\nLast 5 years\n2021-12\n261\n6.36\n6.60\n0.89\n-1.96\n4.06\n3.05\n7.79\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (260 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#baa",
+    "href": "rates.html#baa",
+    "title": "Rates",
+    "section": "Moody’s Baa corporate yield",
+    "text": "Moody’s Baa corporate yield\n\nDBAA · daily, shown as monthly averages · stats on % · latest 6.61 (Dec 2026), percentile 50\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1986-01\n492\n6.92\n6.59\n2.01\n0.31\n-0.71\n3.16\n11.62\n0.99\n\n\nLast 10 years\n2017-01\n120\n4.95\n5.01\n1.02\n-0.23\n-1.24\n3.16\n6.63\n0.98\n\n\nLast 5 years\n2022-01\n60\n5.78\n5.84\n0.57\n-1.80\n4.71\n3.58\n6.63\n0.92\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#term",
+    "href": "rates.html#term",
+    "title": "Rates",
+    "section": "10-yr minus 2-yr Treasury spread",
+    "text": "10-yr minus 2-yr Treasury spread\n\nderived: DGS10-DGS2 · monthly · stats on pp · latest 0.22 (Dec 2026), percentile 26\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1976-06\n607\n0.84\n0.78\n0.91\n0.12\n-0.45\n-2.14\n2.83\n0.98\n\n\nSince 1985\n1985-01\n504\n0.97\n0.84\n0.87\n0.27\n-0.88\n-0.93\n2.83\n0.99\n\n\nLast 10 years\n2017-01\n120\n0.33\n0.36\n0.54\n-0.21\n-0.22\n-0.93\n1.47\n0.98\n\n\nLast 5 years\n2022-01\n60\n0.02\n0.16\n0.48\n-0.32\n-1.26\n-0.93\n0.78\n0.96\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf pp. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#credit",
+    "href": "rates.html#credit",
+    "title": "Rates",
+    "section": "Baa minus 10-yr Treasury spread",
+    "text": "Baa minus 10-yr Treasury spread\n\nderived: DBAA-DGS10 · monthly · stats on pp · latest 1.54 (Dec 2026), percentile 9\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1986-01\n492\n2.26\n2.13\n0.69\n1.81\n5.88\n1.29\n6.01\n0.97\n\n\nLast 10 years\n2017-01\n120\n1.98\n1.92\n0.38\n1.39\n3.39\n1.41\n3.47\n0.91\n\n\nLast 5 years\n2022-01\n60\n1.78\n1.73\n0.25\n0.55\n-0.68\n1.41\n2.32\n0.89\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf pp. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#mortspread",
+    "href": "rates.html#mortspread",
+    "title": "Rates",
+    "section": "Mortgage minus 10-yr Treasury spread",
+    "text": "Mortgage minus 10-yr Treasury spread\n\nderived: MORTGAGE30US-DGS10 · monthly · stats on pp · latest 2.14 (Dec 2026), percentile 82\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1971-04\n669\n1.76\n1.68\n0.52\n1.28\n3.73\n0.53\n4.85\n0.90\n\n\nSince 1985\n1985-01\n504\n1.78\n1.69\n0.40\n1.04\n0.78\n1.18\n3.20\n0.95\n\n\nLast 10 years\n2017-01\n120\n2.09\n1.99\n0.45\n0.34\n-1.12\n1.34\n2.97\n0.96\n\n\nLast 5 years\n2022-01\n60\n2.41\n2.39\n0.34\n-0.08\n-0.89\n1.68\n2.97\n0.92\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf pp. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "rates.html#realffr",
+    "href": "rates.html#realffr",
+    "title": "Rates",
+    "section": "Real fed funds rate (core PCE)",
+    "text": "Real fed funds rate (core PCE)\n\nderived: DFF-(PCEPILFE/PCEPILFE.shift(12)-1)*100 · monthly · stats on % · latest 0.62 (Oct 2026), percentile 38\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1960-01\n802\n1.54\n1.55\n2.48\n0.22\n0.26\n-5.49\n10.24\n0.98\n\n\nSince 1985\n1985-01\n502\n1.07\n0.70\n2.30\n-0.14\n-0.74\n-5.49\n5.43\n0.99\n\n\nLast 10 years\n2016-11\n120\n-0.35\n-0.03\n1.96\n-0.91\n0.29\n-5.49\n2.55\n0.99\n\n\nLast 5 years\n2021-11\n60\n0.08\n0.78\n2.40\n-1.23\n0.22\n-5.49\n2.55\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Rates"
+    ]
+  },
+  {
+    "objectID": "output.html",
+    "href": "output.html",
+    "title": "Output",
+    "section": "",
+    "text": "Activity: GDP and its parts, consumer spending and income, production, investment and housing. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#snapshot",
+    "href": "output.html#snapshot",
+    "title": "Output",
+    "section": "Snapshot",
+    "text": "Snapshot\nz-score and percentile compare the latest reading with the series’ full history.\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nReal GDP\n% q/q, annualized\n2026 Q3\n4.28\n3.88\n2.81\n0.24\n68\n\n\nReal PCE (quarterly)\n% q/q, annualized\n2026 Q3\n4.16\n3.66\n3.05\n0.19\n64\n\n\nReal PCE (monthly)\n% y/y\nOct 2026\n2.50\n2.49\n2.74\n0.11\n59\n\n\nRetail sales\n% y/y\nOct 2026\n6.82\n2.73\n5.17\n0.45\n79\n\n\nReal disposable personal income\n% y/y\nOct 2026\n1.61\n1.42\n2.74\n-0.59\n21\n\n\nPersonal saving rate\n%\nOct 2026\n4.10\n4.90\n7.19\n-1.26\n8\n\n\nLight vehicle sales\nMil. units, SAAR\nNov 2026\n16.21\n16.15\n16.29\n0.45\n63\n\n\nIndustrial production\n% y/y\nOct 2026\n1.66\n1.25\n0.46\n-0.17\n39\n\n\nCapacity utilization\n%\nOct 2026\n76.76\n76.54\n76.84\n-0.72\n22\n\n\nNonresidential fixed investment\n% q/q, annualized\n2026 Q3\n16.07\n3.82\n5.19\n1.45\n96\n\n\nResidential fixed investment\n% q/q, annualized\n2026 Q3\n-3.43\n-6.32\n0.91\n-0.23\n35\n\n\nCore capital goods orders\n% y/y\nOct 2026\n12.63\n5.01\n4.51\n0.82\n87\n\n\nHousing starts\nThous. units, SAAR\nOct 2026\n1,309.00\n1,273.00\n1,375.67\n-0.32\n34\n\n\nBuilding permits\nThous. units, SAAR\nOct 2026\n1,297.00\n1,418.00\n1,469.45\n-0.21\n41\n\n\nNew home sales\nThous. units, SAAR\nOct 2026\n701.00\n652.00\n680.98\n0.22\n66",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#rgdp",
+    "href": "output.html#rgdp",
+    "title": "Output",
+    "section": "Real GDP",
+    "text": "Real GDP\n\nGDPC1 · quarterly · stats on % q/q, annualized · latest 4.28 (Jul 2026), percentile 68\n\n\nLevel% q/q, annualizedContributionsMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\nContribution of each component to % q/q, annualized growth, last 12 years. Computed as each component’s change over the parent’s prior level; with chained dollars this is an approximation, and the gap to the published rate is in the residual.\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1947-04\n318\n3.20\n3.13\n4.49\n0.11\n14.70\n-27.98\n34.86\n0.13\n\n\nSince 1985\n1985-01\n167\n2.72\n2.87\n4.15\n0.17\n38.82\n-27.98\n34.86\n-0.14\n\n\nLast 10 years\n2016-10\n40\n2.81\n2.74\n7.42\n0.22\n16.05\n-27.98\n34.86\n-0.31\n\n\nLast 5 years\n2021-10\n20\n2.66\n2.71\n1.80\n-0.03\n0.64\n-1.01\n6.82\n-0.27\n\n\n\n\n                                                \n\n\n\n5-year rolling window (20 observations).\n\n                                                \n\n\n\nOf % q/q, annualized. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#rpce",
+    "href": "output.html#rpce",
+    "title": "Output",
+    "section": "Real PCE (quarterly)",
+    "text": "Real PCE (quarterly)\n\nPCECC96 · quarterly · stats on % q/q, annualized · latest 4.16 (Jul 2026), percentile 64\n\n\nLevel% q/q, annualizedMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1947-04\n318\n3.33\n3.23\n4.35\n0.57\n28.98\n-30.37\n40.62\n-0.08\n\n\nSince 1985\n1985-01\n167\n2.96\n2.88\n4.56\n1.10\n44.48\n-30.37\n40.62\n-0.16\n\n\nLast 10 years\n2016-10\n40\n3.05\n2.84\n8.58\n0.71\n14.82\n-30.37\n40.62\n-0.26\n\n\nLast 5 years\n2021-10\n20\n2.56\n2.96\n1.42\n-0.27\n-1.62\n0.38\n4.40\n-0.29\n\n\n\n\n                                                \n\n\n\n5-year rolling window (20 observations).\n\n                                                \n\n\n\nOf % q/q, annualized. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#rpce_m",
+    "href": "output.html#rpce_m",
+    "title": "Output",
+    "section": "Real PCE (monthly)",
+    "text": "Real PCE (monthly)\n\nPCEC96 · monthly · stats on % y/y · latest 2.50 (Oct 2026), percentile 59\n\n\nLevel% y/yContributionsMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\nContribution of each component to % y/y growth, last 12 years. Computed as each component’s change over the parent’s prior level; with chained dollars this is an approximation, and the gap to the published rate is in the residual.\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2008-01\n226\n2.19\n2.34\n2.97\n1.78\n23.03\n-14.66\n25.45\n0.81\n\n\nLast 10 years\n2016-11\n120\n2.74\n2.53\n3.74\n1.38\n15.87\n-14.66\n25.45\n0.77\n\n\nLast 5 years\n2021-11\n60\n2.82\n2.53\n1.32\n2.68\n7.90\n1.14\n8.22\n0.85\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#retail",
+    "href": "output.html#retail",
+    "title": "Output",
+    "section": "Retail sales",
+    "text": "Retail sales\n\nRSAFS · monthly · stats on % y/y · latest 6.82 (Oct 2026), percentile 79\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1993-01\n406\n4.63\n4.53\n4.89\n1.83\n25.29\n-19.51\n51.49\n0.83\n\n\nLast 10 years\n2016-11\n120\n5.17\n3.92\n6.90\n2.92\n18.89\n-19.51\n51.49\n0.77\n\n\nLast 5 years\n2021-11\n60\n4.40\n3.65\n4.20\n1.35\n1.97\n-2.08\n17.49\n0.89\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#rdpi",
+    "href": "output.html#rdpi",
+    "title": "Output",
+    "section": "Real disposable personal income",
+    "text": "Real disposable personal income\n\nDSPIC96 · monthly · stats on % y/y · latest 1.61 (Oct 2026), percentile 21\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1960-01\n802\n3.15\n3.19\n2.62\n0.31\n25.99\n-21.31\n30.62\n0.65\n\n\nSince 1985\n1985-01\n502\n2.74\n2.86\n2.76\n0.68\n34.16\n-21.31\n30.62\n0.53\n\n\nLast 10 years\n2016-11\n120\n2.74\n2.92\n4.81\n0.60\n14.40\n-21.31\n30.62\n0.43\n\n\nLast 5 years\n2021-11\n60\n1.37\n1.75\n4.55\n-2.54\n10.13\n-21.31\n7.31\n0.67\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#psave",
+    "href": "output.html#psave",
+    "title": "Output",
+    "section": "Personal saving rate",
+    "text": "Personal saving rate\n\nPSAVERT · monthly · stats on % · latest 4.10 (Oct 2026), percentile 8\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1959-01\n814\n8.39\n8.20\n3.40\n0.69\n2.83\n1.40\n31.80\n0.93\n\n\nSince 1985\n1985-01\n502\n6.42\n6.10\n2.78\n3.19\n21.99\n1.40\n31.80\n0.84\n\n\nLast 10 years\n2016-11\n120\n7.19\n6.15\n4.32\n3.20\n12.52\n2.40\n31.80\n0.77\n\n\nLast 5 years\n2021-11\n60\n5.23\n5.55\n1.21\n-0.53\n-0.59\n2.40\n7.20\n0.92\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#vehicles",
+    "href": "output.html#vehicles",
+    "title": "Output",
+    "section": "Light vehicle sales",
+    "text": "Light vehicle sales\n\nTOTALSA · monthly · stats on Mil. units, SAAR · latest 16.21 (Nov 2026), percentile 63\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1976-01\n611\n15.22\n15.56\n2.21\n-0.62\n0.13\n8.92\n22.05\n0.90\n\n\nSince 1985\n1985-01\n503\n15.69\n16.02\n1.97\n-0.75\n0.88\n8.92\n22.05\n0.86\n\n\nLast 10 years\n2016-12\n120\n16.29\n16.51\n1.58\n-1.51\n3.48\n8.92\n18.49\n0.82\n\n\nLast 5 years\n2021-12\n60\n15.88\n16.17\n1.07\n-0.85\n0.38\n13.14\n18.19\n0.79\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Mil. units, SAAR. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#indpro",
+    "href": "output.html#indpro",
+    "title": "Output",
+    "section": "Industrial production",
+    "text": "Industrial production\n\nINDPRO · monthly · stats on % y/y · latest 1.66 (Oct 2026), percentile 39\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1920-01\n1282\n3.44\n2.99\n10.63\n0.03\n2.95\n-33.66\n62.05\n0.96\n\n\nSince 1985\n1985-01\n502\n1.63\n2.15\n3.95\n-1.42\n5.27\n-17.33\n16.55\n0.94\n\n\nLast 10 years\n2016-11\n120\n0.46\n0.75\n3.97\n-0.58\n8.59\n-17.33\n16.55\n0.83\n\n\nLast 5 years\n2021-11\n60\n0.77\n0.66\n1.21\n1.42\n3.42\n-1.15\n5.54\n0.64\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#tcu",
+    "href": "output.html#tcu",
+    "title": "Output",
+    "section": "Capacity utilization",
+    "text": "Capacity utilization\n\nTCU · monthly · stats on % · latest 76.76 (Oct 2026), percentile 22\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1967-01\n718\n79.80\n79.69\n4.22\n-0.20\n0.30\n63.89\n89.39\n0.99\n\n\nSince 1985\n1985-01\n502\n78.78\n78.59\n3.62\n-0.66\n1.20\n63.89\n85.21\n0.98\n\n\nLast 10 years\n2016-11\n120\n76.84\n77.19\n2.26\n-3.22\n14.79\n63.89\n79.77\n0.87\n\n\nLast 5 years\n2021-11\n60\n77.38\n77.24\n0.73\n0.65\n-0.40\n76.16\n79.04\n0.87\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#nonres",
+    "href": "output.html#nonres",
+    "title": "Output",
+    "section": "Nonresidential fixed investment",
+    "text": "Nonresidential fixed investment\n\nPNFIC1 · quarterly · stats on % q/q, annualized · latest 16.07 (Jul 2026), percentile 96\n\n\nLevel% q/q, annualizedMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2007-04\n78\n4.31\n4.59\n8.13\n-1.93\n6.03\n-28.74\n20.19\n0.49\n\n\nLast 10 years\n2016-10\n40\n5.19\n5.29\n7.35\n-2.48\n11.13\n-28.74\n18.39\n0.12\n\n\nLast 5 years\n2021-10\n20\n6.71\n6.64\n4.08\n0.29\n-0.03\n-0.65\n16.07\n0.04\n\n\n\n\n                                                \n\n\n\n5-year rolling window (20 observations).\n\n                                                \n\n\n\nOf % q/q, annualized. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#resinv",
+    "href": "output.html#resinv",
+    "title": "Output",
+    "section": "Residential fixed investment",
+    "text": "Residential fixed investment\n\nPRFIC1 · quarterly · stats on % q/q, annualized · latest -3.43 (Jul 2026), percentile 35\n\n\nLevel% q/q, annualizedMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2007-04\n78\n0.29\n1.26\n15.89\n0.54\n3.37\n-33.61\n67.29\n0.36\n\n\nLast 10 years\n2016-10\n40\n0.91\n-0.57\n14.69\n2.35\n10.53\n-24.98\n67.29\n0.16\n\n\nLast 5 years\n2021-10\n20\n-3.45\n-3.14\n8.68\n-0.77\n1.23\n-23.31\n11.38\n0.54\n\n\n\n\n                                                \n\n\n\n5-year rolling window (20 observations).\n\n                                                \n\n\n\nOf % q/q, annualized. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#coreorders",
+    "href": "output.html#coreorders",
+    "title": "Output",
+    "section": "Core capital goods orders",
+    "text": "Core capital goods orders\n\nADXDNO · monthly · stats on % y/y · latest 12.63 (Oct 2026), percentile 87\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1993-02\n405\n3.61\n4.46\n10.95\n-0.58\n4.57\n-38.99\n58.60\n0.82\n\n\nLast 10 years\n2016-11\n120\n4.51\n3.95\n10.57\n1.17\n7.01\n-31.34\n58.60\n0.76\n\n\nLast 5 years\n2021-11\n60\n5.47\n5.42\n6.09\n-0.05\n-0.51\n-8.26\n19.25\n0.48\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#houst",
+    "href": "output.html#houst",
+    "title": "Output",
+    "section": "Housing starts",
+    "text": "Housing starts\n\nHOUST · monthly · stats on Thous. units, SAAR · latest 1,309.00 (Oct 2026), percentile 34\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1959-01\n814\n1,430.05\n1,447.00\n375.03\n-0.06\n0.27\n478.00\n2,494.00\n0.95\n\n\nSince 1985\n1985-01\n502\n1,360.08\n1,393.00\n367.88\n-0.36\n-0.09\n478.00\n2,273.00\n0.96\n\n\nLast 10 years\n2016-11\n120\n1,375.67\n1,357.00\n162.63\n0.33\n-0.13\n936.00\n1,807.00\n0.74\n\n\nLast 5 years\n2021-11\n60\n1,420.32\n1,379.50\n135.16\n1.01\n0.73\n1,182.00\n1,807.00\n0.61\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Thous. units, SAAR. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#permit",
+    "href": "output.html#permit",
+    "title": "Output",
+    "section": "Building permits",
+    "text": "Building permits\n\nPERMIT · monthly · stats on Thous. units, SAAR · latest 1,297.00 (Oct 2026), percentile 41\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1960-01\n802\n1,374.66\n1,376.50\n372.37\n0.05\n-0.14\n513.00\n2,419.00\n0.98\n\n\nSince 1985\n1985-01\n502\n1,382.63\n1,415.00\n376.59\n-0.27\n-0.14\n513.00\n2,263.00\n0.98\n\n\nLast 10 years\n2016-11\n120\n1,469.45\n1,444.50\n169.14\n0.68\n0.08\n1,079.00\n1,923.00\n0.90\n\n\nLast 5 years\n2021-11\n60\n1,516.00\n1,469.50\n144.78\n1.42\n1.42\n1,297.00\n1,923.00\n0.86\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Thous. units, SAAR. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "output.html#nhs",
+    "href": "output.html#nhs",
+    "title": "Output",
+    "section": "New home sales",
+    "text": "New home sales\n\nHSN1F · monthly · stats on Thous. units, SAAR · latest 701.00 (Oct 2026), percentile 66\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1963-01\n766\n656.25\n636.00\n203.24\n0.84\n0.97\n270.00\n1,389.00\n0.97\n\n\nSince 1985\n1985-01\n502\n695.24\n670.50\n224.47\n0.58\n0.29\n270.00\n1,389.00\n0.97\n\n\nLast 10 years\n2016-11\n120\n680.98\n663.50\n94.64\n1.56\n3.17\n535.00\n1,031.00\n0.81\n\n\nLast 5 years\n2021-11\n60\n667.23\n662.00\n57.64\n0.34\n0.57\n535.00\n816.00\n0.56\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Thous. units, SAAR. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Output"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Macro Chart Book",
+    "section": "",
+    "text": "Data: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.\nPick a section to explore. Each card shows the last 10 years of one headline series, with recessions shaded.",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#latest-readings",
+    "href": "index.html#latest-readings",
+    "title": "Macro Chart Book",
+    "section": "Latest readings",
+    "text": "Latest readings\nEvery series in the book. The z-score and percentile compare the latest reading with the series’ full history. Click a series to go to its charts.\n\nOutput\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nReal GDP\n% q/q, annualized\n2026 Q3\n4.28\n3.88\n2.81\n0.24\n68\n\n\nReal PCE (quarterly)\n% q/q, annualized\n2026 Q3\n4.16\n3.66\n3.05\n0.19\n64\n\n\nReal PCE (monthly)\n% y/y\nOct 2026\n2.50\n2.49\n2.74\n0.11\n59\n\n\nRetail sales\n% y/y\nOct 2026\n6.82\n2.73\n5.17\n0.45\n79\n\n\nReal disposable personal income\n% y/y\nOct 2026\n1.61\n1.42\n2.74\n-0.59\n21\n\n\nPersonal saving rate\n%\nOct 2026\n4.10\n4.90\n7.19\n-1.26\n8\n\n\nLight vehicle sales\nMil. units, SAAR\nNov 2026\n16.21\n16.15\n16.29\n0.45\n63\n\n\nIndustrial production\n% y/y\nOct 2026\n1.66\n1.25\n0.46\n-0.17\n39\n\n\nCapacity utilization\n%\nOct 2026\n76.76\n76.54\n76.84\n-0.72\n22\n\n\nNonresidential fixed investment\n% q/q, annualized\n2026 Q3\n16.07\n3.82\n5.19\n1.45\n96\n\n\nResidential fixed investment\n% q/q, annualized\n2026 Q3\n-3.43\n-6.32\n0.91\n-0.23\n35\n\n\nCore capital goods orders\n% y/y\nOct 2026\n12.63\n5.01\n4.51\n0.82\n87\n\n\nHousing starts\nThous. units, SAAR\nOct 2026\n1,309.00\n1,273.00\n1,375.67\n-0.32\n34\n\n\nBuilding permits\nThous. units, SAAR\nOct 2026\n1,297.00\n1,418.00\n1,469.45\n-0.21\n41\n\n\nNew home sales\nThous. units, SAAR\nOct 2026\n701.00\n652.00\n680.98\n0.22\n66\n\n\n\n\n\nLabor\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nNonfarm payrolls\nThous., m/m change\nNov 2026\n-6.00\n41.00\n116.88\n-0.18\n21\n\n\nADP private employment\nThous., m/m change\nNov 2026\n76.00\n74.00\n113.06\n-0.24\n21\n\n\nUnemployment rate\n%\nNov 2026\n4.00\n4.40\n4.52\n-0.97\n16\n\n\nU-6 underemployment rate\n%\nNov 2026\n7.50\n8.10\n8.37\n-0.83\n17\n\n\nLabor force participation rate\n%\nNov 2026\n61.80\n62.50\n62.40\n-0.36\n39\n\n\nEmployment-population ratio\n%\nNov 2026\n59.30\n59.70\n59.58\n0.02\n53\n\n\nJOLTS job openings rate\n%\nOct 2026\n4.60\n4.30\n4.95\n0.73\n81\n\n\nJOLTS hires rate\n%\nOct 2026\n3.40\n3.30\n3.81\n-0.70\n23\n\n\nJOLTS total separations rate\n%\nOct 2026\n3.30\n3.20\n3.72\n-0.53\n18\n\n\nInitial jobless claims\nThous., SA\nNov 2026\n181.00\n218.00\n359.44\n-0.75\n0\n\n\nContinuing claims\nThous., SA\nNov 2026\n1,730.00\n1,943.00\n2,773.77\n-0.63\n12\n\n\nAverage weekly hours\nHours\nNov 2026\n34.40\n34.30\n34.45\n0.06\n35\n\n\n\n\n\nPrices\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nCPI\n% y/y\nOct 2026\n4.08\n3.02\n3.36\n0.19\n71\n\n\nCore CPI\n% y/y\nOct 2026\n2.87\n3.02\n3.16\n-0.32\n52\n\n\nPCE price index\n% y/y\nOct 2026\n3.84\n2.66\n2.91\n0.23\n71\n\n\nCore PCE price index\n% y/y\nOct 2026\n3.26\n2.70\n2.81\n0.01\n62\n\n\nPPI final demand\n% y/y\nOct 2026\n6.52\n2.83\n3.55\n1.40\n90\n\n\nEmployment cost index: wages\n% y/y\n2026 Q3\n3.12\n3.58\n3.58\n0.27\n64\n\n\nAverage hourly earnings\n% y/y\nNov 2026\n2.97\n3.93\n3.91\n-0.16\n49\n\n\nReal average hourly earnings\n% y/y\nOct 2026\n-0.64\n1.23\n0.99\n-1.13\n10\n\n\nCase-Shiller national home prices\n% y/y\nSep 2026\n2.09\n1.31\n6.53\n-0.40\n30\n\n\nMichigan 1-yr inflation expectations\n%\nOct 2026\n4.70\n4.60\n3.53\n0.67\n85\n\n\n10-yr breakeven inflation\n%\nDec 2026\n2.15\n2.24\n2.13\n0.09\n42\n\n\n5-yr 5-yr forward inflation expectation\n%\nDec 2026\n2.12\n2.21\n2.12\n-0.40\n27\n\n\nNominal broad dollar index\n% y/y\nNov 2026\n1.14\n-3.87\n0.71\n-0.00\n51\n\n\nImport prices\n% y/y\nOct 2026\n9.23\n-0.07\n2.24\n1.20\n89\n\n\nExport prices\n% y/y\nOct 2026\n13.01\n3.87\n3.40\n2.27\n95\n\n\n\n\n\nRates\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nEffective federal funds rate\n%\nDec 2026\n3.89\n3.72\n2.52\n-0.20\n45\n\n\n2-yr Treasury yield\n%\nDec 2026\n4.85\n3.50\n2.65\n-0.03\n53\n\n\n5-yr Treasury yield\n%\nDec 2026\n4.91\n3.70\n2.74\n-0.18\n47\n\n\n10-yr Treasury yield\n%\nDec 2026\n5.07\n4.14\n2.97\n-0.25\n47\n\n\n30-yr fixed mortgage rate\n%\nDec 2026\n7.21\n6.23\n5.04\n-0.15\n50\n\n\nMoody's Baa corporate yield\n%\nDec 2026\n6.61\n5.90\n4.95\n-0.15\n50\n\n\n10-yr minus 2-yr Treasury spread\npp\nDec 2026\n0.22\n0.64\n0.33\n-0.69\n26\n\n\nBaa minus 10-yr Treasury spread\npp\nDec 2026\n1.54\n1.75\n1.98\n-1.04\n9\n\n\nMortgage minus 10-yr Treasury spread\npp\nDec 2026\n2.14\n2.05\n2.09\n0.73\n82\n\n\nReal fed funds rate (core PCE)\n%\nOct 2026\n0.62\n1.38\n-0.35\n-0.37\n38",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-read-a-series",
+    "href": "index.html#how-to-read-a-series",
+    "title": "Macro Chart Book",
+    "section": "How to read a series",
+    "text": "How to read a series\nEvery series on the Output, Labor, Prices and Rates pages has the same tabs:\n\n\n\n\n\n\n\nTab\nWhat it shows\n\n\n\n\nLevel\nThe series as published, with NBER recessions shaded\n\n\nTransformed\nThe growth rate or change the statistics are computed on (named on the tab, e.g. “% y/y”)\n\n\nContributions\nFor aggregates with components: each component’s contribution to growth\n\n\nMoments\nMean, median, s.d., skew, kurtosis, range and AR(1) for the full sample, since 1985 and the last 10 and 5 years, plus the distribution with the latest reading marked\n\n\nRolling moments\n5-year rolling mean, standard deviation and AR(1)\n\n\nACF / PACF\nAutocorrelation and partial autocorrelation",
+    "crumbs": [
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "cycles.html",
+    "href": "cycles.html",
+    "title": "Cycles",
+    "section": "",
+    "text": "How the US economy moves through recessions and expansions. Episodes are the NBER business-cycle dates since 1948: a recession runs from a peak to the following trough, and an expansion from a trough to the next peak.\nData: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#durations",
+    "href": "cycles.html#durations",
+    "title": "Cycles",
+    "section": "Durations",
+    "text": "Durations\nThe current expansion began in April 2020 and is 79 months old as of the latest payrolls data, longer than 7 of the 11 completed post-war expansions (median 58 months).\n                                                \n\n\n\n\n\nCount\nAverage\nMedian\nShortest\nLongest\n\n\n\n\nRecessions\n12\n10\n10\n2\n18\n\n\nExpansions (completed)\n11\n67\n58\n12\n128",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#recessions",
+    "href": "cycles.html#recessions",
+    "title": "Cycles",
+    "section": "Recessions",
+    "text": "Recessions\nEach panel lines up every post-war recession at its business-cycle peak (month 0) and shows the change since then: percent change for activity measures and percentage-point change for the unemployment rate and the fed funds rate. Gray lines are individual recessions, blue is the median across them, and the two most recent are highlighted. Quarterly series (real GDP and real PCE) are plotted at the quarter that contains the peak. Hover over a line to see which recession it is.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#expansions",
+    "href": "cycles.html#expansions",
+    "title": "Cycles",
+    "section": "Expansions",
+    "text": "Expansions\nThe same view lined up at each trough (month 0), so the current expansion (orange) can be compared with earlier ones. Drag on the chart or double-click to see the longest expansions in full.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#kpi-performance",
+    "href": "cycles.html#kpi-performance",
+    "title": "Cycles",
+    "section": "KPI performance",
+    "text": "KPI performance\nHow each measure performed in each episode. Shading compares an episode with the others for that measure: in recessions, darker red means a deeper fall in activity, a bigger rise in unemployment or a bigger rate cut; in expansions, darker blue means faster growth, a bigger fall in unemployment or more tightening.\n\nIn recessionsIn expansions\n\n\nTotal change from peak to trough.\n                                                \n\n\nAnnualized growth from trough to peak for activity measures (% a.r.); total change in percentage points for the unemployment rate and the fed funds rate. The current expansion runs to the latest data.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#sahm",
+    "href": "cycles.html#sahm",
+    "title": "Cycles",
+    "section": "Sahm rule",
+    "text": "Sahm rule\nThe 3-month average unemployment rate minus its low over the prior 12 months. Readings of 0.5 percentage points or more have marked the start of every recession since 1970.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "cycles.html#gap",
+    "href": "cycles.html#gap",
+    "title": "Cycles",
+    "section": "Output gap proxies",
+    "text": "Output gap proxies\nThe cyclical part of log real GDP from two filters. The HP filter uses the whole sample, including the future, so its end points get revised; the Hamilton filter uses only data up to two years earlier.",
+    "crumbs": [
+      "Cycles"
+    ]
+  },
+  {
+    "objectID": "labor.html",
+    "href": "labor.html",
+    "title": "Labor",
+    "section": "",
+    "text": "Payrolls, unemployment, participation, labor turnover (JOLTS) and jobless claims. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#snapshot",
+    "href": "labor.html#snapshot",
+    "title": "Labor",
+    "section": "Snapshot",
+    "text": "Snapshot\nz-score and percentile compare the latest reading with the series’ full history.\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nNonfarm payrolls\nThous., m/m change\nNov 2026\n-6.00\n41.00\n116.88\n-0.18\n21\n\n\nADP private employment\nThous., m/m change\nNov 2026\n76.00\n74.00\n113.06\n-0.24\n21\n\n\nUnemployment rate\n%\nNov 2026\n4.00\n4.40\n4.52\n-0.97\n16\n\n\nU-6 underemployment rate\n%\nNov 2026\n7.50\n8.10\n8.37\n-0.83\n17\n\n\nLabor force participation rate\n%\nNov 2026\n61.80\n62.50\n62.40\n-0.36\n39\n\n\nEmployment-population ratio\n%\nNov 2026\n59.30\n59.70\n59.58\n0.02\n53\n\n\nJOLTS job openings rate\n%\nOct 2026\n4.60\n4.30\n4.95\n0.73\n81\n\n\nJOLTS hires rate\n%\nOct 2026\n3.40\n3.30\n3.81\n-0.70\n23\n\n\nJOLTS total separations rate\n%\nOct 2026\n3.30\n3.20\n3.72\n-0.53\n18\n\n\nInitial jobless claims\nThous., SA\nNov 2026\n181.00\n218.00\n359.44\n-0.75\n0\n\n\nContinuing claims\nThous., SA\nNov 2026\n1,730.00\n1,943.00\n2,773.77\n-0.63\n12\n\n\nAverage weekly hours\nHours\nNov 2026\n34.40\n34.30\n34.45\n0.06\n35",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#payems",
+    "href": "labor.html#payems",
+    "title": "Labor",
+    "section": "Nonfarm payrolls",
+    "text": "Nonfarm payrolls\n\nPAYEMS · monthly · stats on Thous., m/m change · latest -6.00 (Nov 2026), percentile 21\n\n\nLevelThous., m/m changeMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1939-02\n1054\n122.66\n157.50\n697.16\n-24.24\n725.93\n-20,469.00\n4,631.00\n0.06\n\n\nSince 1985\n1985-01\n503\n125.45\n172.00\n977.04\n-18.50\n395.99\n-20,469.00\n4,631.00\n0.04\n\n\nLast 10 years\n2016-12\n120\n116.88\n194.00\n1,973.98\n-9.57\n101.73\n-20,469.00\n4,631.00\n0.01\n\n\nLast 5 years\n2021-12\n60\n166.32\n151.00\n183.37\n1.34\n2.81\n-156.00\n819.00\n0.47\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Thous., m/m change. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#adp",
+    "href": "labor.html#adp",
+    "title": "Labor",
+    "section": "ADP private employment",
+    "text": "ADP private employment\n\nADPMNUSNERSA · monthly · stats on Thous., m/m change · latest 76.00 (Nov 2026), percentile 21\n\n\nLevelThous., m/m changeMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2010-02\n202\n142.40\n171.00\n279.24\n-3.65\n23.83\n-1,828.00\n947.00\n0.86\n\n\nLast 10 years\n2016-12\n120\n113.06\n113.50\n355.74\n-2.75\n13.53\n-1,828.00\n947.00\n0.86\n\n\nLast 5 years\n2021-12\n60\n166.92\n98.50\n205.53\n1.61\n2.91\n-107.00\n947.00\n0.79\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Thous., m/m change. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#unrate",
+    "href": "labor.html#unrate",
+    "title": "Labor",
+    "section": "Unemployment rate",
+    "text": "Unemployment rate\n\nUNRATE · monthly · stats on % · latest 4.00 (Nov 2026), percentile 16\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1948-01\n945\n5.65\n5.40\n1.70\n0.89\n1.11\n2.50\n14.80\n0.97\n\n\nSince 1985\n1985-01\n501\n5.71\n5.40\n1.66\n1.22\n2.24\n3.40\n14.80\n0.95\n\n\nLast 10 years\n2016-12\n118\n4.52\n4.10\n1.74\n3.83\n16.74\n3.40\n14.80\n0.83\n\n\nLast 5 years\n2021-12\n58\n3.93\n3.95\n0.30\n-0.13\n-1.36\n3.40\n4.40\n0.93\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#u6",
+    "href": "labor.html#u6",
+    "title": "Labor",
+    "section": "U-6 underemployment rate",
+    "text": "U-6 underemployment rate\n\nU6RATE · monthly · stats on % · latest 7.50 (Nov 2026), percentile 17\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1994-01\n393\n9.97\n9.20\n2.97\n1.33\n1.24\n6.60\n22.90\n0.96\n\n\nLast 10 years\n2016-12\n118\n8.37\n7.70\n2.54\n3.66\n15.48\n6.60\n22.90\n0.85\n\n\nLast 5 years\n2021-12\n58\n7.39\n7.40\n0.50\n0.00\n-1.24\n6.60\n8.40\n0.93\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#civpart",
+    "href": "labor.html#civpart",
+    "title": "Labor",
+    "section": "Labor force participation rate",
+    "text": "Labor force participation rate\n\nCIVPART · monthly · stats on % · latest 61.80 (Nov 2026), percentile 39\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1948-01\n945\n62.82\n62.80\n2.87\n-0.00\n-1.41\n58.10\n67.30\n1.00\n\n\nSince 1985\n1985-01\n501\n64.90\n65.80\n1.83\n-0.45\n-1.32\n60.10\n67.30\n1.00\n\n\nLast 10 years\n2016-12\n118\n62.40\n62.55\n0.58\n-0.88\n1.02\n60.10\n63.30\n0.88\n\n\nLast 5 years\n2021-12\n58\n62.33\n62.40\n0.33\n-0.93\n0.29\n61.40\n62.80\n0.92\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#epop",
+    "href": "labor.html#epop",
+    "title": "Labor",
+    "section": "Employment-population ratio",
+    "text": "Employment-population ratio\n\nEMRATIO · monthly · stats on % · latest 59.30 (Nov 2026), percentile 53\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1948-01\n945\n59.26\n58.90\n2.66\n0.23\n-1.00\n51.20\n64.70\n0.99\n\n\nSince 1985\n1985-01\n501\n61.19\n61.40\n1.99\n-0.55\n0.80\n51.20\n64.70\n0.98\n\n\nLast 10 years\n2016-12\n118\n59.58\n60.10\n1.51\n-3.03\n11.67\n51.20\n61.10\n0.84\n\n\nLast 5 years\n2021-12\n58\n59.88\n60.00\n0.41\n-0.76\n-0.37\n58.90\n60.40\n0.94\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#jolts_open",
+    "href": "labor.html#jolts_open",
+    "title": "Labor",
+    "section": "JOLTS job openings rate",
+    "text": "JOLTS job openings rate\n\nJTSJOR · monthly · stats on % · latest 4.60 (Oct 2026), percentile 81\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2000-12\n311\n3.69\n3.40\n1.25\n0.98\n0.66\n1.70\n7.50\n0.99\n\n\nLast 10 years\n2016-11\n120\n4.95\n4.55\n1.00\n1.11\n0.02\n3.40\n7.50\n0.98\n\n\nLast 5 years\n2021-11\n60\n5.25\n4.65\n1.06\n0.73\n-0.91\n4.00\n7.50\n0.98\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#jolts_hire",
+    "href": "labor.html#jolts_hire",
+    "title": "Labor",
+    "section": "JOLTS hires rate",
+    "text": "JOLTS hires rate\n\nJTSHIR · monthly · stats on % · latest 3.40 (Oct 2026), percentile 23\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2000-12\n311\n3.67\n3.70\n0.39\n1.08\n5.17\n2.80\n6.10\n0.84\n\n\nLast 10 years\n2016-11\n120\n3.81\n3.80\n0.45\n1.53\n5.47\n3.10\n6.10\n0.74\n\n\nLast 5 years\n2021-11\n60\n3.65\n3.50\n0.40\n0.85\n-0.45\n3.10\n4.60\n0.95\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#jolts_sep",
+    "href": "labor.html#jolts_sep",
+    "title": "Labor",
+    "section": "JOLTS total separations rate",
+    "text": "JOLTS total separations rate\n\nJTSTSR · monthly · stats on % · latest 3.30 (Oct 2026), percentile 18\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2000-12\n311\n3.61\n3.60\n0.58\n8.50\n96.51\n3.00\n10.80\n0.58\n\n\nLast 10 years\n2016-11\n120\n3.72\n3.70\n0.84\n6.89\n52.47\n3.20\n10.80\n0.51\n\n\nLast 5 years\n2021-11\n60\n3.53\n3.40\n0.30\n0.78\n-0.74\n3.20\n4.20\n0.91\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#icsa",
+    "href": "labor.html#icsa",
+    "title": "Labor",
+    "section": "Initial jobless claims",
+    "text": "Initial jobless claims\n\nICSA · weekly · stats on Thous., SA · latest 181.00 (Nov 2026), percentile 0\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1967-01\n3126\n358.59\n337.00\n238.18\n14.45\n289.77\n162.00\n6,137.00\n0.94\n\n\nSince 1985\n1985-01\n2187\n360.69\n334.00\n275.12\n13.38\n231.86\n181.00\n6,137.00\n0.94\n\n\nLast 10 years\n2016-12\n522\n359.44\n224.00\n550.97\n7.01\n58.84\n181.00\n6,137.00\n0.94\n\n\nLast 5 years\n2021-12\n261\n218.65\n217.00\n13.92\n0.40\n0.32\n181.00\n259.00\n0.75\n\n\n\n\n                                                \n\n\n\n5-year rolling window (260 observations).\n\n                                                \n\n\n\nOf Thous., SA. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#ccsa",
+    "href": "labor.html#ccsa",
+    "title": "Labor",
+    "section": "Continuing claims",
+    "text": "Continuing claims\n\nCCSA · weekly · stats on Thous., SA · latest 1,730.00 (Nov 2026), percentile 12\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1967-01\n3125\n2,720.18\n2,497.00\n1,569.83\n6.51\n60.75\n988.00\n23,130.00\n0.99\n\n\nSince 1985\n1985-01\n2186\n2,843.90\n2,531.00\n1,764.52\n6.38\n52.24\n1,344.00\n23,130.00\n0.99\n\n\nLast 10 years\n2016-11\n522\n2,773.77\n1,822.00\n3,324.94\n3.99\n15.77\n1,344.00\n23,130.00\n0.99\n\n\nLast 5 years\n2021-11\n261\n1,747.47\n1,797.00\n162.36\n-1.10\n0.26\n1,344.00\n1,963.00\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (260 observations).\n\n                                                \n\n\n\nOf Thous., SA. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "labor.html#hours",
+    "href": "labor.html#hours",
+    "title": "Labor",
+    "section": "Average weekly hours",
+    "text": "Average weekly hours\n\nAWHAETP · monthly · stats on Hours · latest 34.40 (Nov 2026), percentile 35\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2006-03\n249\n34.39\n34.40\n0.21\n-0.42\n1.77\n33.70\n35.00\n0.89\n\n\nLast 10 years\n2016-12\n120\n34.45\n34.40\n0.20\n0.77\n0.08\n34.10\n35.00\n0.84\n\n\nLast 5 years\n2021-12\n60\n34.37\n34.30\n0.16\n0.95\n0.89\n34.10\n34.90\n0.77\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf Hours. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Labor"
+    ]
+  },
+  {
+    "objectID": "prices.html",
+    "href": "prices.html",
+    "title": "Prices",
+    "section": "",
+    "text": "Consumer and producer prices, wages, home prices, inflation expectations, the dollar and trade prices. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-05 20:48 UTC. Shaded bars mark NBER recessions.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#snapshot",
+    "href": "prices.html#snapshot",
+    "title": "Prices",
+    "section": "Snapshot",
+    "text": "Snapshot\nz-score and percentile compare the latest reading with the series’ full history.\n\n\n\nSeries\nMeasure\nAs of\nLatest\nYear ago\n10-yr avg.\nz-score\nPercentile\n\n\n\n\nCPI\n% y/y\nOct 2026\n4.08\n3.02\n3.36\n0.19\n71\n\n\nCore CPI\n% y/y\nOct 2026\n2.87\n3.02\n3.16\n-0.32\n52\n\n\nPCE price index\n% y/y\nOct 2026\n3.84\n2.66\n2.91\n0.23\n71\n\n\nCore PCE price index\n% y/y\nOct 2026\n3.26\n2.70\n2.81\n0.01\n62\n\n\nPPI final demand\n% y/y\nOct 2026\n6.52\n2.83\n3.55\n1.40\n90\n\n\nEmployment cost index: wages\n% y/y\n2026 Q3\n3.12\n3.58\n3.58\n0.27\n64\n\n\nAverage hourly earnings\n% y/y\nNov 2026\n2.97\n3.93\n3.91\n-0.16\n49\n\n\nReal average hourly earnings\n% y/y\nOct 2026\n-0.64\n1.23\n0.99\n-1.13\n10\n\n\nCase-Shiller national home prices\n% y/y\nSep 2026\n2.09\n1.31\n6.53\n-0.40\n30\n\n\nMichigan 1-yr inflation expectations\n%\nOct 2026\n4.70\n4.60\n3.53\n0.67\n85\n\n\n10-yr breakeven inflation\n%\nDec 2026\n2.15\n2.24\n2.13\n0.09\n42\n\n\n5-yr 5-yr forward inflation expectation\n%\nDec 2026\n2.12\n2.21\n2.12\n-0.40\n27\n\n\nNominal broad dollar index\n% y/y\nNov 2026\n1.14\n-3.87\n0.71\n-0.00\n51\n\n\nImport prices\n% y/y\nOct 2026\n9.23\n-0.07\n2.24\n1.20\n89\n\n\nExport prices\n% y/y\nOct 2026\n13.01\n3.87\n3.40\n2.27\n95",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#cpi",
+    "href": "prices.html#cpi",
+    "title": "Prices",
+    "section": "CPI",
+    "text": "CPI\n\nCPIAUCSL · monthly · stats on % y/y · latest 4.08 (Oct 2026), percentile 71\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1948-01\n944\n3.52\n2.87\n2.86\n1.34\n2.11\n-2.99\n14.59\n0.99\n\n\nSince 1985\n1985-01\n500\n2.83\n2.74\n1.56\n0.79\n2.24\n-1.96\n8.98\n0.97\n\n\nLast 10 years\n2016-11\n118\n3.36\n2.76\n2.02\n1.29\n0.89\n0.20\n8.98\n0.98\n\n\nLast 5 years\n2021-11\n58\n4.46\n3.42\n2.11\n0.98\n-0.62\n2.33\n8.98\n0.98\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#corecpi",
+    "href": "prices.html#corecpi",
+    "title": "Prices",
+    "section": "Core CPI",
+    "text": "Core CPI\n\nCPILFESL · monthly · stats on % y/y · latest 2.87 (Oct 2026), percentile 52\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1958-01\n824\n3.66\n2.79\n2.46\n1.65\n2.66\n0.60\n13.60\n0.99\n\n\nSince 1985\n1985-01\n500\n2.83\n2.46\n1.20\n0.90\n0.21\n0.60\n6.62\n0.99\n\n\nLast 10 years\n2016-11\n118\n3.16\n2.79\n1.45\n0.91\n-0.25\n1.18\n6.62\n0.99\n\n\nLast 5 years\n2021-11\n58\n4.16\n3.69\n1.32\n0.54\n-1.32\n2.67\n6.62\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#pce",
+    "href": "prices.html#pce",
+    "title": "Prices",
+    "section": "PCE price index",
+    "text": "PCE price index\n\nPCEPI · monthly · stats on % y/y · latest 3.84 (Oct 2026), percentile 71\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1960-01\n802\n3.29\n2.59\n2.38\n1.43\n1.99\n-1.47\n11.60\n0.99\n\n\nSince 1985\n1985-01\n502\n2.41\n2.27\n1.32\n0.68\n1.60\n-1.47\n7.22\n0.98\n\n\nLast 10 years\n2016-11\n120\n2.91\n2.57\n1.65\n1.10\n0.35\n0.46\n7.22\n0.99\n\n\nLast 5 years\n2021-11\n60\n3.89\n3.35\n1.59\n0.90\n-0.77\n2.26\n7.22\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#corepce",
+    "href": "prices.html#corepce",
+    "title": "Prices",
+    "section": "Core PCE price index",
+    "text": "Core PCE price index\n\nPCEPILFE · monthly · stats on % y/y · latest 3.26 (Oct 2026), percentile 62\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1960-01\n802\n3.23\n2.48\n2.08\n1.29\n1.13\n0.63\n10.22\n1.00\n\n\nSince 1985\n1985-01\n502\n2.40\n2.04\n1.08\n0.95\n0.11\n0.63\n5.64\n0.99\n\n\nLast 10 years\n2016-11\n120\n2.81\n2.81\n1.30\n0.72\n-0.59\n0.97\n5.64\n0.99\n\n\nLast 5 years\n2021-11\n60\n3.74\n3.15\n1.06\n0.64\n-1.36\n2.56\n5.64\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#ppi",
+    "href": "prices.html#ppi",
+    "title": "Prices",
+    "section": "PPI final demand",
+    "text": "PPI final demand\n\nPPIFIS · monthly · stats on % y/y · latest 6.52 (Oct 2026), percentile 90\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2010-11\n192\n2.75\n2.12\n2.71\n1.40\n1.92\n-1.53\n11.59\n0.98\n\n\nLast 10 years\n2016-11\n120\n3.55\n2.70\n2.93\n1.19\n0.65\n-1.35\n11.59\n0.98\n\n\nLast 5 years\n2021-11\n60\n4.57\n3.15\n3.19\n0.90\n-0.43\n0.30\n11.59\n0.98\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#eci",
+    "href": "prices.html#eci",
+    "title": "Prices",
+    "section": "Employment cost index: wages",
+    "text": "Employment cost index: wages\n\nECIWAG · quarterly · stats on % y/y · latest 3.12 (Jul 2026), percentile 64\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2002-01\n99\n2.86\n2.81\n0.95\n0.78\n0.46\n1.37\n5.62\n0.96\n\n\nLast 10 years\n2016-10\n40\n3.58\n3.32\n0.89\n0.77\n-0.54\n2.38\n5.62\n0.95\n\n\nLast 5 years\n2021-10\n20\n4.18\n4.15\n0.80\n0.25\n-1.32\n3.12\n5.62\n0.95\n\n\n\n\n                                                \n\n\n\n5-year rolling window (20 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#ahe",
+    "href": "prices.html#ahe",
+    "title": "Prices",
+    "section": "Average hourly earnings",
+    "text": "Average hourly earnings\n\nCES0500000003 · monthly · stats on % y/y · latest 2.97 (Nov 2026), percentile 49\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2007-03\n237\n3.15\n2.98\n1.14\n0.88\n0.82\n0.60\n8.10\n0.91\n\n\nLast 10 years\n2016-12\n120\n3.91\n3.92\n1.06\n0.49\n1.52\n0.60\n8.10\n0.80\n\n\nLast 5 years\n2021-12\n60\n4.26\n4.11\n0.71\n0.48\n-0.34\n2.97\n5.89\n0.96\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#rahe",
+    "href": "prices.html#rahe",
+    "title": "Prices",
+    "section": "Real average hourly earnings",
+    "text": "Real average hourly earnings\n\nderived: CES0500000003/PCEPI*100 · monthly · stats on % y/y · latest -0.64 (Oct 2026), percentile 10\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2007-03\n236\n0.92\n0.89\n1.38\n0.96\n2.59\n-2.88\n7.60\n0.90\n\n\nLast 10 years\n2016-11\n120\n0.99\n1.03\n1.48\n0.98\n3.67\n-2.88\n7.60\n0.86\n\n\nLast 5 years\n2021-11\n60\n0.41\n0.91\n1.06\n-0.45\n-1.31\n-1.69\n1.92\n0.95\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#csus",
+    "href": "prices.html#csus",
+    "title": "Prices",
+    "section": "Case-Shiller national home prices",
+    "text": "Case-Shiller national home prices\n\nCSUSHPINSA · monthly · stats on % y/y · latest 2.09 (Sep 2026), percentile 30\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1988-01\n465\n4.41\n4.52\n5.79\n-0.08\n1.01\n-12.75\n20.77\n1.00\n\n\nLast 10 years\n2016-10\n120\n6.53\n5.18\n5.49\n1.45\n1.10\n-0.29\n20.77\n0.99\n\n\nLast 5 years\n2021-10\n60\n6.14\n3.94\n6.40\n1.34\n0.42\n-0.29\n20.77\n0.99\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#mich",
+    "href": "prices.html#mich",
+    "title": "Prices",
+    "section": "Michigan 1-yr inflation expectations",
+    "text": "Michigan 1-yr inflation expectations\n\nMICH · monthly · stats on % · latest 4.70 (Oct 2026), percentile 85\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1978-01\n586\n3.62\n3.10\n1.61\n2.45\n6.09\n0.40\n10.40\n0.96\n\n\nSince 1985\n1985-01\n502\n3.17\n3.00\n0.73\n1.24\n2.67\n0.40\n6.60\n0.88\n\n\nLast 10 years\n2016-11\n120\n3.53\n3.10\n1.03\n0.71\n-0.51\n2.10\n6.60\n0.91\n\n\nLast 5 years\n2021-11\n60\n4.19\n4.30\n0.94\n0.13\n-0.33\n2.60\n6.60\n0.84\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#be10",
+    "href": "prices.html#be10",
+    "title": "Prices",
+    "section": "10-yr breakeven inflation",
+    "text": "10-yr breakeven inflation\n\nT10YIE · daily, shown as monthly averages · stats on % · latest 2.15 (Dec 2026), percentile 42\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2003-01\n288\n2.11\n2.23\n0.38\n-1.33\n2.72\n0.25\n2.88\n0.94\n\n\nLast 10 years\n2017-01\n120\n2.13\n2.25\n0.34\n-0.94\n1.23\n0.99\n2.88\n0.95\n\n\nLast 5 years\n2022-01\n60\n2.34\n2.31\n0.14\n1.96\n5.64\n2.11\n2.88\n0.76\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#fwd5y5y",
+    "href": "prices.html#fwd5y5y",
+    "title": "Prices",
+    "section": "5-yr 5-yr forward inflation expectation",
+    "text": "5-yr 5-yr forward inflation expectation\n\nT5YIFR · daily, shown as monthly averages · stats on % · latest 2.12 (Dec 2026), percentile 27\n\n\nLevelMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2003-01\n288\n2.25\n2.28\n0.31\n-0.91\n1.90\n0.73\n2.88\n0.86\n\n\nLast 10 years\n2017-01\n120\n2.12\n2.19\n0.22\n-1.32\n1.70\n1.30\n2.46\n0.93\n\n\nLast 5 years\n2022-01\n60\n2.27\n2.26\n0.09\n-0.06\n0.04\n2.05\n2.46\n0.56\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf %. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#dollar",
+    "href": "prices.html#dollar",
+    "title": "Prices",
+    "section": "Nominal broad dollar index",
+    "text": "Nominal broad dollar index\n\nTWEXBGSMTH · monthly · stats on % y/y · latest 1.14 (Nov 2026), percentile 51\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n2007-01\n239\n1.16\n0.92\n5.99\n0.39\n0.01\n-10.49\n19.12\n0.95\n\n\nLast 10 years\n2016-12\n120\n0.71\n0.68\n4.38\n-0.08\n-0.38\n-9.30\n11.76\n0.93\n\n\nLast 5 years\n2021-12\n60\n1.32\n0.61\n4.36\n0.23\n-0.30\n-7.80\n11.76\n0.92\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#impprice",
+    "href": "prices.html#impprice",
+    "title": "Prices",
+    "section": "Import prices",
+    "text": "Import prices\n\nIR · monthly · stats on % y/y · latest 9.23 (Oct 2026), percentile 89\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1989-01\n452\n1.74\n1.49\n6.23\n0.08\n1.08\n-19.12\n21.47\n0.96\n\n\nLast 10 years\n2016-11\n118\n2.24\n1.33\n4.60\n0.57\n-0.21\n-6.78\n13.01\n0.96\n\n\nLast 5 years\n2021-11\n58\n2.60\n1.24\n4.98\n0.52\n-0.55\n-6.13\n13.01\n0.97\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  },
+  {
+    "objectID": "prices.html#expprice",
+    "href": "prices.html#expprice",
+    "title": "Prices",
+    "section": "Export prices",
+    "text": "Export prices\n\nIQ · monthly · stats on % y/y · latest 13.01 (Oct 2026), percentile 95\n\n\nLevel% y/yMomentsRolling momentsACF / PACF\n\n\n                                                \n\n\n                                                \n\n\n\n\n\n\nStart\nN\nMean\nMedian\nStd. dev.\nSkew\nEx. kurtosis\nMin\nMax\nAR(1)\n\n\n\n\nFull sample\n1989-01\n452\n1.79\n1.13\n4.95\n0.98\n1.98\n-11.82\n18.63\n0.97\n\n\nLast 10 years\n2016-11\n118\n3.40\n2.43\n6.86\n0.71\n0.07\n-11.82\n18.63\n0.97\n\n\nLast 5 years\n2021-11\n58\n4.12\n2.66\n7.68\n0.27\n-0.53\n-11.82\n18.63\n0.97\n\n\n\n\n                                                \n\n\n\n5-year rolling window (60 observations).\n\n                                                \n\n\n\nOf % y/y. Dashed lines: ±1.96/√N.",
+    "crumbs": [
+      "Prices"
+    ]
+  }
+]
