@@ -50,6 +50,11 @@ select{font:inherit;font-size:16px;padding:7px 10px;border-radius:8px;border:1px
 .math{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:16px 0 0;font-size:15px}
 .math h3{font-size:16px;margin:0 0 8px}.math p{margin:6px 0;max-width:86ch}.math .eq{font-family:'STIX Two Math','Cambria Math',Georgia,serif;font-size:17px;margin:8px 0 8px 12px}
 .math table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14.5px}.math th,.math td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}.math td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.math tr.tot td{font-weight:600;border-bottom:0}
+.defs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:14px 0 4px;font-size:15px;max-width:96ch}
+.defs dt{display:flex;align-items:baseline;gap:8px;font-weight:600;white-space:nowrap}.defs dt i{width:12px;height:12px;border-radius:3px;flex:none;align-self:center}
+.defs dd{margin:0;color:var(--ink)}.defs dd .f{color:var(--mute);font-family:'STIX Two Math','Cambria Math',Georgia,serif;font-size:15.5px;white-space:nowrap}
+.defs .sum{grid-column:1/-1;color:var(--mute);font-size:14.5px;margin-top:2px}
+@media(max-width:760px){.defs{grid-template-columns:1fr}.defs dd .f{white-space:normal}}
 .dt{font-size:17px;font-weight:600;margin:14px 0 2px}.dt span{font-weight:400;color:var(--mute)}
 details.fold{margin-top:14px;border:0;padding:0}details.fold summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--rule);border-radius:8px;font-weight:500;font-size:14px}details.fold[open] summary{background:var(--acc);color:var(--bg);border-color:var(--acc)}details.fold summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .read{border-left:2px solid var(--acc);padding:2px 0 2px 12px;margin:8px 0 0;font-size:15px;max-width:80ch}
@@ -79,15 +84,28 @@ footer a{color:var(--ink)}footer{color:var(--mute);font-size:13px;border-top:1px
   <div class="ctl"><span>View <span class="seg" id="v1"><button data-v="wf" aria-pressed="true">Bridge (waterfall)</button><button data-v="rc" aria-pressed="false">Revenue minus costs</button><button data-v="sb" aria-pressed="false">Single stacked bar</button><button data-v="sk" aria-pressed="false">Flow (Sankey)</button><button data-v="ts" aria-pressed="false">Over time</button><button data-v="cu" aria-pressed="false">Cumulative over the window</button></span></span></div>
   <p class="dt" id="d1"></p>
   <div class="fig" id="c1" style="height:440px"></div>
+  <dl class="defs" aria-label="What the four sources mean">
+    <dt><i style="background:var(--c1)"></i>Volume</dt><dd>Selling more real output.</dd>
+    <dt><i style="background:var(--c2)"></i>Output price</dt><dd>Charging more.</dd>
+    <dt><i style="background:var(--c3)"></i>Price markup</dt><dd>Growth rate of selling prices relative to input prices.</dd>
+    <dt><i style="background:var(--c4)"></i>Input efficiency</dt><dd>Growth rate of real output per unit of real input. Not sales growth.</dd>
+    <p class="sum">Volume + output price = revenue growth. Price markup + input efficiency = how much faster (or slower) gross profit grew than revenue. Formulas are in "Show the math".</p>
+  </dl>
   <details class="fold"><summary>Show the math</summary><div class="math" id="math"></div></details>
 
   <h2 id="f2">2. Which industries added the dollars</h2>
-  <div class="ctl"><span>Rank by <span class="seg" id="sortby"><button data-k="tot" aria-pressed="true">Total</button><button data-k="vol" aria-pressed="false">Volume</button><button data-k="outp" aria-pressed="false">Output price</button><button data-k="spr" aria-pressed="false">Price spread</button><button data-k="eff" aria-pressed="false">Input efficiency</button></span></span><span>Show <span class="seg" id="topn"><button data-n="20" aria-pressed="true">Largest 20</button><button data-n="999" aria-pressed="false">All</button></span></span></div>
+  <div class="ctl"><span>Rank by <span class="seg" id="sortby"><button data-k="tot" aria-pressed="true">Total</button><button data-k="vol" aria-pressed="false">Volume</button><button data-k="outp" aria-pressed="false">Output price</button><button data-k="spr" aria-pressed="false">Price markup</button><button data-k="eff" aria-pressed="false">Input efficiency</button></span></span><span>Show <span class="seg" id="topn"><button data-n="20" aria-pressed="true">Largest 20</button><button data-n="999" aria-pressed="false">All</button></span></span></div>
   <p class="dt" id="d2"></p>
   <div class="fig" id="c2"></div>
 
   <h2 id="f3">3. Profit map: pricing vs efficiency</h2>
   <p class="dt" id="d3"></p>
+  <dl class="defs" aria-label="How the axes are computed">
+    <dt>Vertical axis</dt><dd>Price markup, in points of the industry's own gross-profit growth over the window. Above zero: its selling prices outpaced its input prices.</dd>
+    <dt>Horizontal axis</dt><dd>Input efficiency, same units. Right of zero: its real output outpaced its real inputs.</dd>
+    <dt>Dashed lines</dt><dd>Price markup + input efficiency is constant along each line, labeled in points: how much faster than revenue the industry's gross profit grew. Above and to the right of the 0 line, gross profit beat revenue.</dd>
+    <p class="sum">Both axes are computed as in "Show the math" in section 1.</p>
+  </dl>
   <div class="keybox">
     <div class="key dot"><span><i style="background:var(--g1)"></i>Goods-producing</span><span><i style="background:var(--g2)"></i>Private services</span><span><i style="background:var(--g3)"></i>Government</span><span><em>▲ off the scale (hover for value)</em></span></div>
     <div class="sz" id="szkey"></div>
@@ -104,7 +122,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#888'};
 let D=null,K=4,E=0,S0=0,TOPN=20,SORT='tot';
-const SRC=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4']];
+const SRC=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price markup','--c3'],['eff','Input efficiency','--c4']];
 const SEC=[['Goods','Goods-producing','--g1'],['Services','Private services','--g2'],['Government','Government','--g3']];
 const qlab=i=>D.dates[i].replace('Q',' Q');
 const f1=(v,d=1)=>v==null||!isFinite(v)?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
@@ -138,7 +156,7 @@ const SEL=()=>D.ind.find(o=>o.id===$('#pick').value)||ALL();
 function wtxt(){const[a,b]=win(),k=b-a;return `${qlab(a)} to ${qlab(b)} (k = ${k} quarter${k>1?'s':''})`}
 function tiles(){
   const[a,b]=win(),o=SEL(),A=ALL(),r=bridge(o,a,b),ra=bridge(A,a,b),isA=o.id==='All';
-  $('#tiles').innerHTML=[['Gross profit, '+qlab(b),usd(r.G1),isA?'SAAR, all industries':`${(r.G1/ra.G1*100).toFixed(1)}% of all industries`],['Change, '+qlab(a)+' to '+qlab(b),usd(r.tot),isA?'':`all industries ${usd(ra.tot)}`],['Growth over the window',f1(r.tot/r.G0*100)+'%',isA?'':`all industries ${f1(ra.tot/ra.G0*100)}%`],['Price spread + efficiency',f1((r.spr+r.eff)/r.G0*100)+' pts',`of that growth (${usd(r.spr+r.eff)})`]]
+  $('#tiles').innerHTML=[['Gross profit, '+qlab(b),usd(r.G1),isA?'SAAR, all industries':`${(r.G1/ra.G1*100).toFixed(1)}% of all industries`],['Change, '+qlab(a)+' to '+qlab(b),usd(r.tot),isA?'':`all industries ${usd(ra.tot)}`],['Growth over the window',f1(r.tot/r.G0*100)+'%',isA?'':`all industries ${f1(ra.tot/ra.G0*100)}%`],['Price markup + efficiency',f1((r.spr+r.eff)/r.G0*100)+' pts',`of that growth (${usd(r.spr+r.eff)})`]]
    .map(([n,v,s])=>`<div class="tile"><small>${esc(n)}</small><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join('')}
 let V1='wf';
 const B=v=>Math.round(v).toLocaleString('en-US');
@@ -153,7 +171,7 @@ function c1(){
     cu:'The path of the bridge across the window: each bar is the change in gross profit from '+qlab(a)+' to that quarter, split by source, so the last bar equals the waterfall. The line is the total change.'};
   let tr,L;
   if(V1==='wf'){
-    const steps=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4']];
+    const steps=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price markup','--c3'],['eff','Input efficiency','--c4']];
     let run=r.G0;const xs=['Gross profit<br>'+qlab(a)],base=[0],ys=[r.G0],cols=[css('--mute')],txt=[usd(r.G0)];
     for(const[k,n,c] of steps){const v=r[k];xs.push(n);base.push(v>=0?run:run+v);ys.push(Math.abs(v));cols.push(css(c));txt.push((v>=0?'+':'−')+usd(Math.abs(v)).replace('$','$'));run+=v}
     xs.push('Gross profit<br>'+qlab(b));base.push(0);ys.push(r.G1);cols.push(css('--ink'));txt.push(usd(r.G1));
@@ -232,12 +250,12 @@ function math(r,a,b){
   <table><thead><tr><th>Source</th><th>Term</th><th>Plugged in</th><th class="n">pts of %ΔΠ</th><th class="n">$B SAAR</th></tr></thead><tbody>
   ${row('Volume',c('O','Q'),P(sr.cX),Pt(r.vol/r.G0),SB(r.vol))}
   ${row('Output price',c('O','P'),P(sr.cP),Pt(r.outp/r.G0),SB(r.outp))}
-  ${row('Price spread: output vs input prices, on the cost base',`${wC}·(${c('O','P')} − ${c('I','P')})`,`${x2(wI)} × (${P(sr.cP)} − ${P(si.cP)})`,Pt(r.spr/r.G0),SB(r.spr))}
+  ${row('Price markup: output vs input prices, on the cost base',`${wC}·(${c('O','P')} − ${c('I','P')})`,`${x2(wI)} × (${P(sr.cP)} − ${P(si.cP)})`,Pt(r.spr/r.G0),SB(r.spr))}
   ${row('Input efficiency: output vs inputs used, on the cost base',`${wC}·(${c('O','Q')} − ${c('I','Q')})`,`${x2(wI)} × (${P(sr.cX)} − ${P(si.cX)})`,Pt(r.eff/r.G0),SB(r.eff))}
   ${row('Published change (Step 1)','%ΔΠ',`(${B(r.G1)} − ${B(r.G0)}) / ${B(r.G0)}`,Pt(r.tot/r.G0),SB(r.tot),'tot')}
   </tbody></table>
   <p>The four sources add up to the published change exactly, apart from BEA rounding (BEA publishes Π, GO and COGS separately, so Π and GO − COGS can differ by a few hundred million dollars; here ${f1(r.res,2)} $B).</p>
-  <p><b>Caveats.</b> Input efficiency is real output per unit of real intermediate input; it rises with productivity, outsourcing and input substitution, and is not sales volume. BEA derives quantities by deflating nominal values, so an error in a price index moves the price spread and input efficiency in opposite directions; read the two together. Gross profit is value added, which still contains employee compensation.</p>
+  <p><b>Caveats.</b> Input efficiency is real output per unit of real intermediate input; it rises with productivity, outsourcing and input substitution, and is not sales volume. BEA derives quantities by deflating nominal values, so an error in a price index moves the price markup and input efficiency in opposite directions; read the two together. Gross profit is value added, which still contains employee compensation.</p>
 `}
 function c2(){
   const[a,b]=win();let R=leaves().map(o=>({o,r:bridge(o,a,b)})).filter(x=>x.r);
@@ -247,7 +265,7 @@ function c2(){
   tr.push({type:'scatter',mode:'markers',y:ys,x:R.map(x=>x.r.tot),marker:{size:9,color:css('--ink'),symbol:'diamond',line:{color:css('--bg'),width:1.5}},name:'Total change',customdata:R.map(x=>[x.o.name,(x.r.tot/x.r.G0*100).toFixed(1)]),hovertemplate:'<b>%{customdata[0]}</b><br>Total %{x:,.1f} $B (%{customdata[1]}%)<extra></extra>'});
   $('#c2').style.height=Math.max(420,R.length*24+90)+'px';
   Plotly.react('c2',tr,lay({barmode:'relative',bargap:.25,showlegend:true,legend:{orientation:'h',y:1.0,yanchor:'bottom',x:0},xaxis:{t:'$ billions, SAAR',tickformat:',.0f'},yaxis:{tickfont:{size:12.5,color:css('--ink')}},margin:{l:10,r:16,t:40,b:10}}),cfg);
-  const sn={tot:'total change',vol:'volume',outp:'output price',spr:'price spread',eff:'input efficiency'}[SORT];
+  const sn={tot:'total change',vol:'volume',outp:'output price',spr:'price markup',eff:'input efficiency'}[SORT];
   $('#d2').innerHTML=`Change in gross profit by industry, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · $ billions, SAAR · ${TOPN<70?'largest 20 by':'all '+leaves().length+', ranked by'} ${sn}</span>`;
   const all=leaves().map(o=>({o,r:bridge(o,a,b)})).filter(x=>x.r).sort((x,y)=>y.r.tot-x.r.tot),pos=all.filter(x=>x.r.tot>0),ps=pos.reduce((s,x)=>s+x.r.tot,0),t5=pos.slice(0,5).reduce((s,x)=>s+x.r.tot,0);}
 function c3(){
@@ -266,11 +284,11 @@ function c3(){
   const tr=SEC.map(([sc,n,c])=>{const S=R.filter(z=>z.o.sector===sc);return{type:'scatter',mode:'markers+text',name:n,x:S.map(z=>z.px),y:S.map(z=>z.py),
     text:S.map(z=>big.has(z.o.id)?sname(z.o.name):''),textposition:S.map(z=>{const v=rk.get(z.o.id)%2?'bottom':'top',f=(z.px-x0)/(x1-x0);return v+(f<.3?' right':f>.7?' left':' center')}),textfont:{size:11.5,color:css('--ink')},cliponaxis:false,
     customdata:S.map(z=>[z.o.name,z.y.toFixed(1),z.x.toFixed(1),f1(z.r.tot/z.r.G0*100),usd(z.r.G1),z.o.id,usd(z.r.spr),usd(z.r.eff)]),
-    hovertemplate:'<b>%{customdata[0]}</b><br>Price spread: %{customdata[1]} pts (%{customdata[6]})<br>Input efficiency: %{customdata[2]} pts (%{customdata[7]})<br>Total gross-profit growth: %{customdata[3]}%<br>Gross profit %{customdata[4]}<extra></extra>',
+    hovertemplate:'<b>%{customdata[0]}</b><br>Price markup: %{customdata[1]} pts (%{customdata[6]})<br>Input efficiency: %{customdata[2]} pts (%{customdata[7]})<br>Total gross-profit growth: %{customdata[3]}%<br>Gross profit %{customdata[4]}<extra></extra>',
     marker:{size:S.map(z=>dia(z.r.G1)),symbol:S.map(z=>z.off?'triangle-up':'circle'),color:css(c),opacity:.8,line:{color:css('--bg'),width:1.5}}}});
   Plotly.react('c3',[...lines,...tr],lay({showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0,font:{size:13}},annotations:ann,hovermode:'closest',
-    xaxis:{t:'← less efficient    Input efficiency, pts of gross-profit growth    more efficient →',range:[x0,x1],zeroline:true,constrain:'domain'},yaxis:{t:'Price spread, pts of gross-profit growth',range:[y0,y1],scaleanchor:'x',constrain:'domain',zeroline:true},margin:{l:10,r:44,t:40,b:10}}),cfg);
-  $('#d3').innerHTML=`Price spread vs input efficiency, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · points of gross-profit growth (% of ${esc(qlab(a))} gross profit) · click a bubble to load it in section 1</span>`;
+    xaxis:{t:'← less efficient    Input efficiency, pts of gross-profit growth    more efficient →',range:[x0,x1],zeroline:true,constrain:'domain'},yaxis:{t:'Price markup, pts of gross-profit growth',range:[y0,y1],scaleanchor:'x',constrain:'domain',zeroline:true},margin:{l:10,r:44,t:40,b:10}}),cfg);
+  $('#d3').innerHTML=`Price markup vs input efficiency, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · points of gross-profit growth (% of ${esc(qlab(a))} gross profit) · click a bubble to load it in section 1</span>`;
   $('#szkey').innerHTML='<span style="align-self:center">Bubble area = gross profit at end of window, SAAR:</span>'+[50,500,2000].map(v=>`<span><i style="width:${dia(v)}px;height:${dia(v)}px"></i>${v>=1000?'$'+v/1000+'T':'$'+v+'B'}</span>`).join('');
   const n=f=>R.filter(f).length,off=R.filter(z=>z.off);
   const el=$('#c3');el.removeAllListeners&&el.removeAllListeners('plotly_click');el.on('plotly_click',ev=>{const p=ev.points[0];if(p&&p.customdata){$('#pick').value=p.customdata[5];c1();$('#f1').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}})}
