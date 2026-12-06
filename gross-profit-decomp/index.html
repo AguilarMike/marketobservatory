@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where gross profits come from</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working chartbook page, quiet and exact, in the spirit of Mike's Macro Chart Book.
+   IDEA: a profit bridge, the way an analyst walks last year's gross profit to this year's, done for 71 industries.
+   PICTURE: the bridge itself (aggregate, then by industry), a margin map scatter, and one industry over time against the total.
+   COLOUR and TYPE: white ground, ink text; four fixed colours for the four sources of profit, used identically in every chart; sectors get their own three. Inter.
+   LAYOUT: sticky control bar (window + ending quarter), then four numbered figures, each with its key printed beside it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--side:light-dark(#f6f7f9,#1c1d22);--ink:light-dark(#191919,#ececec);--mute:light-dark(#5f6368,#a0a3a9);--rule:light-dark(#e3e5e8,#2e3036);--grid:light-dark(#eceef1,#2a2c31);--acc:light-dark(#1757ac,#84b9f3);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#b9bdc4,#5a5d63);
+--g1:light-dark(#6a4ce2,#9887ef);--g2:light-dark(#008a17,#0aac23);--g3:light-dark(#ee7fac,#e24d8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{padding:clamp(22px,4vw,44px) max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;margin:54px 0 6px;font-weight:600;text-wrap:balance}
+.lede{color:var(--mute);max-width:76ch;margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--mute)}
+.bar .win{color:var(--ink);font-weight:600;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;vertical-align:middle}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 13px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:7px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-height:40px;max-width:100%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.tile{border:1px solid var(--rule);border-radius:8px;padding:11px 14px}
+.tile b{display:block;font-size:25px;font-weight:600;line-height:1.2;white-space:nowrap}
+.tile small{color:var(--mute);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin:6px 0 4px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:12px;height:12px;border-radius:3px;flex:none}
+.key .dot i{border-radius:50%}
+.key em{font-style:normal;color:var(--mute)}
+.keybox{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:8px 0;display:grid;gap:6px}
+.keybox h4{margin:0;font-size:13px;color:var(--mute);font-weight:500}
+.sz{display:flex;align-items:flex-end;gap:16px;font-size:13px;color:var(--mute)}
+.sz span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sz i{display:block;border-radius:50%;border:1.5px solid var(--mute)}
+.fig{position:relative;height:520px}
+.fig.s{height:330px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.note{color:var(--mute);font-size:14.5px;max-width:80ch;margin:6px 0 0}
+.math{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:16px 0 0;font-size:15px}
+.math h3{font-size:16px;margin:0 0 8px}.math p{margin:6px 0;max-width:86ch}.math .eq{font-family:'STIX Two Math','Cambria Math',Georgia,serif;font-size:17px;margin:8px 0 8px 12px}
+.math table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14.5px}.math th,.math td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}.math td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.math tr.tot td{font-weight:600;border-bottom:0}
+.dt{font-size:17px;font-weight:600;margin:14px 0 2px}.dt span{font-weight:400;color:var(--mute)}
+details.fold{margin-top:14px;border:0;padding:0}details.fold summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--rule);border-radius:8px;font-weight:500;font-size:14px}details.fold[open] summary{background:var(--acc);color:var(--bg);border-color:var(--acc)}details.fold summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.read{border-left:2px solid var(--acc);padding:2px 0 2px 12px;margin:8px 0 0;font-size:15px;max-width:80ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--mute);margin:8px 0}
+details{margin-top:46px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--mute);max-width:84ch}
+code{font-size:13.5px}
+footer a{color:var(--ink)}footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule);margin-top:30px;padding-top:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.fig{height:430px}.bar{position:static}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Where are gross profits coming from?</h1>
+  <p class="lede">BEA GDP by Industry, <span class="nind">71</span> industries, quarterly, seasonally adjusted at annual rates. Data from <span class="first">2005 Q1</span> through <b class="last">…</b>.</p>
+
+  <div class="bar" role="group" aria-label="Time window">
+    <span><label for="stq">From (t−k)</label> <select id="stq"></select></span>
+    <span><label for="endq">To (t)</label> <select id="endq"></select></span>
+    <span>Quick <span class="seg" id="hz"><button data-k="1" aria-pressed="false">1Q</button><button data-k="4" aria-pressed="false">1Y</button><button data-k="12" aria-pressed="false">3Y</button><button data-k="20" aria-pressed="false">5Y</button><button data-k="40" aria-pressed="false">10Y</button><button data-k="999" aria-pressed="true">All</button></span></span>
+    <span class="win" id="win">…</span>
+  </div>
+
+  <h2 id="f1">1. The source of gross profits</h2>
+  <div class="ctl"><label for="pick">Industry</label> <select id="pick"></select></div>
+  <div class="ctl"><span>View <span class="seg" id="v1"><button data-v="wf" aria-pressed="true">Bridge (waterfall)</button><button data-v="rc" aria-pressed="false">Revenue minus costs</button><button data-v="sb" aria-pressed="false">Single stacked bar</button><button data-v="sk" aria-pressed="false">Flow (Sankey)</button><button data-v="ts" aria-pressed="false">Over time</button><button data-v="cu" aria-pressed="false">Cumulative over the window</button></span></span></div>
+  <p class="dt" id="d1"></p>
+  <div class="fig" id="c1" style="height:440px"></div>
+  <details class="fold"><summary>Show the math</summary><div class="math" id="math"></div></details>
+
+  <h2 id="f2">2. Which industries added the dollars</h2>
+  <div class="ctl"><span>Rank by <span class="seg" id="sortby"><button data-k="tot" aria-pressed="true">Total</button><button data-k="vol" aria-pressed="false">Volume</button><button data-k="outp" aria-pressed="false">Output price</button><button data-k="spr" aria-pressed="false">Price spread</button><button data-k="eff" aria-pressed="false">Input efficiency</button></span></span><span>Show <span class="seg" id="topn"><button data-n="20" aria-pressed="true">Largest 20</button><button data-n="999" aria-pressed="false">All</button></span></span></div>
+  <p class="dt" id="d2"></p>
+  <div class="fig" id="c2"></div>
+
+  <h2 id="f3">3. Profit map: pricing vs efficiency</h2>
+  <p class="dt" id="d3"></p>
+  <div class="keybox">
+    <div class="key dot"><span><i style="background:var(--g1)"></i>Goods-producing</span><span><i style="background:var(--g2)"></i>Private services</span><span><i style="background:var(--g3)"></i>Government</span><span><em>▲ off the scale (hover for value)</em></span></div>
+    <div class="sz" id="szkey"></div>
+  </div>
+  <div class="fig" id="c3" style="height:600px"></div>
+
+  <footer><p style="margin:0 0 6px"><a href="https://www.linkedin.com/in/mike-aguilar-econ/">Mike Aguilar</a> · <a href="https://www.market-observatory.com">market-observatory.com</a></p>Source: U.S. Bureau of Economic Analysis, GDP by Industry API (tables 1, 15, 16, 18, 20, 21, 23): value added, gross output, intermediate inputs and their chain-type quantity and price indexes, quarterly, SAAR. Data refreshed <span class="built">…</span>.</footer>
+</main>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#888'};
+let D=null,K=4,E=0,S0=0,TOPN=20,SORT='tot';
+const SRC=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4'],['res','Residual','--c5']];
+const SEC=[['Goods','Goods-producing','--g1'],['Services','Private services','--g2'],['Government','Government','--g3']];
+const qlab=i=>D.dates[i].replace('Q',' Q');
+const f1=(v,d=1)=>v==null||!isFinite(v)?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+const usd=v=>(v<0?'−$':'$')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2)+'T':Math.abs(v).toFixed(0)+'B');
+const sname=n=>n.length>30?n.split(/,| and /)[0]:n;
+function win(){return[S0,E]}
+const lm=(x,y)=>Math.abs(x-y)<1e-9*Math.abs(x)?x:(y-x)/Math.log(y/x);
+function bridge(o,a,b){
+  const l=(k)=>Math.log(o[k][b]/o[k][a]);
+  const G0=o.GrossValueAdded[a]/1000,I0=o.IntInputs[a]/1000,R0=o.GrossOutput[a]/1000,I1=o.IntInputs[b]/1000,R1=o.GrossOutput[b]/1000;
+  const p=l('GrossOutput_P'),q=l('GrossOutput_Q'),pi=l('IntInputs_P'),qi=l('IntInputs_Q');
+  if(![p,q,pi,qi,G0,I0,I1,R1].every(isFinite))return null;
+  const LR=lm(R0,R1),LI=lm(I0,I1),LG=LR-LI;
+  const r={vol:LG*q,outp:LG*p,spr:LI*(p-pi),eff:LI*(q-qi),p,q,pi,qi,LR,LI,LG,R0,R1,I0,I1,rp:LR*p,rq:LR*q,ip:LI*pi,iq:LI*qi};
+  r.eR=Math.log(R1/R0)-p-q;r.eI=Math.log(I1/I0)-pi-qi;
+  r.tot=o.GrossValueAdded[b]/1000-G0;r.res=r.tot-(r.vol+r.outp+r.spr+r.eff);r.G0=G0;
+  const Ls=lm(I0/R0,I1/R1);r.mP=Ls*(p-pi)*100;r.mE=Ls*(q-qi)*100;r.m0=G0/R0*100;r.m1=o.GrossValueAdded[b]/o.GrossOutput[b]*100;r.dm=r.m1-r.m0;r.G1=o.GrossValueAdded[b]/1000;
+  return r}
+const cfg={displaylogo:false,responsive:true,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']};
+function lay(x){const ink=css('--ink'),mute=css('--mute'),grid=css('--grid');
+  const ax=t=>({title:{text:t||'',font:{color:mute,size:13}},gridcolor:grid,zerolinecolor:mute,zerolinewidth:1,tickfont:{color:mute},automargin:true});
+  const L={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter,system-ui,sans-serif',size:13,color:ink},margin:{l:10,r:16,t:10,b:10},showlegend:false,hoverlabel:{font:{family:'Inter',size:13}},xaxis:ax(),yaxis:ax()};
+  for(const k in x){if(k==='xaxis'||k==='yaxis')Object.assign(L[k],ax(x[k].t),x[k]);else L[k]=x[k]}delete L.xaxis.t;delete L.yaxis.t;return L}
+const leaves=()=>D.ind.filter(o=>o.sector!=='All');
+const ALL=()=>D.ind.find(o=>o.id==='All');
+const SEL=()=>D.ind.find(o=>o.id===$('#pick').value)||ALL();
+function wtxt(){const[a,b]=win(),k=b-a;return `${qlab(a)} to ${qlab(b)} (k = ${k} quarter${k>1?'s':''})`}
+function tiles(){
+  const[a,b]=win(),o=SEL(),A=ALL(),r=bridge(o,a,b),ra=bridge(A,a,b),isA=o.id==='All';
+  $('#tiles').innerHTML=[['Gross profit, '+qlab(b),usd(r.G1),isA?'SAAR, all industries':`${(r.G1/ra.G1*100).toFixed(1)}% of all industries`],['Change, '+qlab(a)+' to '+qlab(b),usd(r.tot),isA?'':`all industries ${usd(ra.tot)}`],['Growth over the window',f1(r.tot/r.G0*100)+'%',isA?'':`all industries ${f1(ra.tot/ra.G0*100)}%`],['Price spread + efficiency',f1((r.spr+r.eff)/r.G0*100)+' pts',`of that growth (${usd(r.spr+r.eff)})`]]
+   .map(([n,v,s])=>`<div class="tile"><small>${esc(n)}</small><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join('')}
+let V1='wf';
+const B=v=>Math.round(v).toLocaleString('en-US');
+const pct=v=>(v*100).toFixed(2)+'%';
+function c1(){
+  const[a,b]=win(),A=SEL(),AL=ALL(),r=bridge(A,a,b),W=wtxt(),bg=css('--bg');
+  const notes={wf:'Starts at gross profit in the first quarter of the window, adds each source in turn, and lands on gross profit in the last quarter. The vertical axis does not start at zero.',
+    rc:'The same change before regrouping: what higher output prices and volumes added to revenue, minus what higher input prices and volumes added to costs. The four sources in the key are these four bars regrouped (see the math below).',
+    sb:'All sources in one bar: positive pieces stack right of zero, negative pieces left. The diamond marks the total.',
+    sk:'Where the extra revenue went. Left: what raised revenue. Middle: the net change to distribute. Right: how much was absorbed by higher input prices and more inputs, and how much was kept as gross profit. Negative items switch sides (a fall in output prices becomes a use, a fall in input prices becomes a source), so the flows always balance.',
+    ts:'Year-over-year, every quarter since 2006: the same split as a time series (percent of gross profit a year earlier). The solid line is the total; for a single industry, the dashed line is all industries for comparison.',
+    cu:'The path of the bridge across the window: each bar is the change in gross profit from '+qlab(a)+' to that quarter, split by source, so the last bar equals the waterfall. The line is the total change.'};
+  let tr,L;
+  if(V1==='wf'){
+    const steps=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4'],['res','Residual','--c5']];
+    let run=r.G0;const xs=['Gross profit<br>'+qlab(a)],base=[0],ys=[r.G0],cols=[css('--mute')],txt=[usd(r.G0)];
+    for(const[k,n,c] of steps){const v=r[k];xs.push(n);base.push(v>=0?run:run+v);ys.push(Math.abs(v));cols.push(css(c));txt.push((v>=0?'+':'−')+usd(Math.abs(v)).replace('$','$'));run+=v}
+    xs.push('Gross profit<br>'+qlab(b));base.push(0);ys.push(r.G1);cols.push(css('--ink'));txt.push(usd(r.G1));
+    const lo=Math.min(r.G0,r.G1,...base.slice(1,-1))-Math.abs(r.tot)*.35,hi=Math.max(r.G0,r.G1,...base.slice(1,-1).map((x,i)=>x+ys[i+1]))+Math.abs(r.tot)*.25;
+    tr=[{type:'bar',x:xs,y:ys,base,marker:{color:cols,line:{color:bg,width:2}},text:txt,textposition:'outside',cliponaxis:false,textfont:{size:13,color:css('--ink')},hovertemplate:'%{x}: %{text}<extra></extra>'}];
+    L=lay({bargap:.35,xaxis:{tickfont:{size:13,color:css('--ink')}},yaxis:{t:'Gross profit, $ billions SAAR',range:[lo,hi],tickformat:',.0f'},margin:{l:10,r:16,t:16,b:10}});
+  }else if(V1==='rc'){
+    const rows=[['Revenue: output prices',r.rp,'--c2',1],['Revenue: output volume',r.rq,'--c1',1],['Costs: input prices',-r.ip,'--c2',.45],['Costs: input volume',-r.iq,'--c1',.45],['Residual',r.tot-(r.rp+r.rq-r.ip-r.iq),'--c5',1],['Gross profit change',r.tot,'--ink',1]];
+    tr=[{type:'bar',orientation:'h',y:rows.map(x=>x[0]),x:rows.map(x=>x[1]),marker:{color:rows.map(x=>css(x[2])),opacity:1,line:{color:bg,width:2},pattern:{shape:rows.map(x=>x[3]<1?'/':''),fgcolor:bg,size:7}},text:rows.map(x=>(x[1]>=0?'+':'−')+usd(Math.abs(x[1]))),textposition:'outside',cliponaxis:false,hovertemplate:'%{y}: %{text}<extra></extra>'}];
+    L=lay({bargap:.3,yaxis:{autorange:'reversed',tickfont:{size:13,color:css('--ink')}},xaxis:{t:'$ billions SAAR, '+W,zeroline:true,range:(()=>{const v=rows.map(x=>x[1]),lo=Math.min(0,...v),hi=Math.max(0,...v),w=hi-lo;return[lo-w*.16,hi+w*.12]})()},margin:{l:10,r:20,t:10,b:10}});
+  }else if(V1==='sb'){
+    tr=SRC.map(([k,n,c])=>({type:'bar',orientation:'h',name:n,y:['All industries'],x:[r[k]],marker:{color:css(c),line:{color:bg,width:2}},hovertemplate:`<b>${n}</b><br>${usd(r[k])}<extra></extra>`,
+      text:[Math.abs(r[k])/Math.abs(r.tot)>.08?`${n}<br>${usd(r[k])}`:''],textposition:'inside',insidetextanchor:'middle',textfont:{color:'#fff',size:12}}));
+    tr.push({type:'scatter',mode:'markers+text',y:['All industries'],x:[r.tot],marker:{size:13,color:css('--ink'),symbol:'diamond',line:{color:bg,width:2}},text:['Total '+usd(r.tot)+' (residual '+usd(r.res)+')'],textposition:'top center',hovertemplate:`Total change ${usd(r.tot)}<extra></extra>`,cliponaxis:false});
+    L=lay({barmode:'relative',margin:{l:10,r:16,t:40,b:10},xaxis:{t:'Change in gross profit, $ billions SAAR, '+W,zeroline:true},yaxis:{showticklabels:false}});
+  }else if(V1==='sk'){
+    const res=r.tot-(r.rp+r.rq-r.ip-r.iq);
+    const src=[],use=[];
+    const add=(v,posN,negN,c,side)=>{if(Math.abs(v)<1e-6)return;(side==='in')===(v>0)?src.push([v>0?posN:negN,Math.abs(v),c]):use.push([v>0?posN:negN,Math.abs(v),c])};
+    add(r.rp,'Higher output prices','Lower output prices','--c2','in');
+    add(r.rq,'More output volume','Less output volume','--c1','in');
+    add(r.ip,'Absorbed by higher input prices','Saved: lower input prices','--c2','out');
+    add(r.iq,'Absorbed by more inputs','Saved: fewer inputs','--c1','out');
+    add(r.tot,'Kept as gross profit','Gross profit fell','--ink','out');
+    add(res,'Residual (index drift)','Residual (index drift, negative)','--c5','in');
+    const mid=src.reduce((t,x)=>t+x[1],0),nodes=[...src.map(x=>x[0]),'Net revenue change<br>'+usd(mid),...use.map(x=>x[0])],M=src.length;
+    const hex=(c,a)=>{const m=css(c).match(/\d+/g);return m?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
+    const lab=nodes.map((n,i)=>i<M?`${n}  ${usd(src[i][1])}`:i===M?n:`${n}  ${usd(use[i-M-1][1])}`);
+    tr=[{type:'sankey',arrangement:'snap',valueformat:',.0f',valuesuffix:' $B',
+      node:{label:lab,pad:22,thickness:16,color:[...src.map(x=>css(x[2])),css('--mute'),...use.map(x=>css(x[2]))],line:{width:0},hovertemplate:'%{label}<extra></extra>'},
+      link:{source:[...src.map((_,i)=>i),...use.map(()=>M)],target:[...src.map(()=>M),...use.map((_,i)=>M+1+i)],value:[...src.map(x=>x[1]),...use.map(x=>x[1])],color:[...src.map(x=>hex(x[2],.35)),...use.map(x=>hex(x[2],.35))],hovertemplate:'%{source.label} → %{target.label}<extra></extra>'},
+      textfont:{family:'Inter,system-ui,sans-serif',size:13,color:css('--ink')}}];
+    L=lay({margin:{l:10,r:10,t:10,b:10}});
+  }else if(V1==='ts'){
+    const S=series(A),x=S.map(z=>qlab(z.t));
+    tr=SRC.map(([k,n,c])=>({type:'bar',name:n,x,y:S.map(z=>z.r[k]/z.r.G0*100),marker:{color:css(c),line:{color:bg,width:1}},hovertemplate:`${n}: %{y:+.2f} pts<extra></extra>`}));
+    tr.push({type:'scatter',mode:'lines',name:A.id==='All'?'Total':'Industry total',x,y:S.map(z=>z.r.tot/z.r.G0*100),line:{color:css('--ink'),width:2},hovertemplate:'<b>Total %{y:+.1f}%</b><extra></extra>'});
+    if(A.id!=='All'){const SA=series(AL);tr.push({type:'scatter',mode:'lines',name:'All industries total',x:SA.map(z=>qlab(z.t)),y:SA.map(z=>z.r.tot/z.r.G0*100),line:{color:css('--mute'),width:2,dash:'dash'},hovertemplate:'All industries %{y:+.1f}%<extra></extra>'})}
+    L=lay({barmode:'relative',bargap:.15,hovermode:'x unified',showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},xaxis:{nticks:12},yaxis:{t:'Gross profit growth, YoY %, and sources (pts)'},margin:{l:10,r:16,t:40,b:10}});
+  }else{
+    const P=[];for(let t=a;t<=b;t++)P.push(t===a?{t,r:{vol:0,outp:0,spr:0,eff:0,res:0,tot:0}}:{t,r:bridge(A,a,t)});
+    const x=P.map(z=>qlab(z.t));
+    tr=SRC.map(([k,n,c])=>({type:'bar',name:n,x,y:P.map(z=>z.r[k]),marker:{color:css(c),line:{color:bg,width:P.length>40?0:1}},hovertemplate:`${n}: %{y:+,.0f} $B<extra></extra>`}));
+    tr.push({type:'scatter',mode:P.length>30?'lines':'lines+markers',name:'Total change',x,y:P.map(z=>z.r.tot),line:{color:css('--ink'),width:2},marker:{size:6},hovertemplate:'<b>Total %{y:+,.0f} $B</b><extra></extra>'});
+    L=lay({barmode:'relative',bargap:.15,hovermode:'x unified',showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},xaxis:{nticks:12},yaxis:{t:'Cumulative change in gross profit since '+qlab(a)+', $B SAAR',tickformat:',.0f'},margin:{l:10,r:16,t:40,b:10}});
+  }
+  Plotly.react('c1',tr,L,cfg);
+  const who=esc(A.id==='All'?'All industries':A.name);
+  $('#d1').innerHTML=V1==='ts'?`${who}: year-over-year change, ${esc(qlab(4))} → ${esc(qlab(D.dates.length-1))} <span>· % of gross profit four quarters earlier</span>`:`${who}: change in gross profit, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · $ billions, SAAR</span>`;
+  const parts=SRC.slice(0,4).map(([k,n])=>[n,r[k]]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+  math(r,a,b)}
+function math(r,a,b){
+  const t0=qlab(a),t1=qlab(b),Ls=lm(r.I0/r.R0,r.I1/r.R1),k=b-a;
+  const row=(n,f,num,v,cls='')=>`<tr class="${cls}"><td>${n}</td><td>${f}</td><td>${num}</td><td class="n">${v}</td></tr>`;
+  const P=v=>(v<0?'−':'')+Math.abs(v*100).toFixed(3)+'%',SB=v=>(v>0?'+':v<0?'−':'')+B(Math.abs(v)),e=x=>`<p class="eq">${x}</p>`,s1='<sub>t</sub>',s0='<sub>t−k</sub>';
+  $('#math').innerHTML=`<h3>The math: from the published change to the four sources (${esc(SEL().id==='All'?'all industries':SEL().name)}, ${esc(t0)} to ${esc(t1)})</h3>
+  <p>Notation. R = revenue (gross output), I = costs (intermediate inputs), G = R − I = gross profit (value added), all in $ billions at annual rates. Subscript t is the end of the window (${esc(t1)}) and t−k its start (${esc(t0)}), k = ${k} quarter${k>1?'s':''} earlier. Every step below holds for any k. P and Q are BEA's chain-type price and quantity indexes for gross output, P<sup>I</sup> and Q<sup>I</sup> for intermediate inputs.</p>
+  <p><b>Step 1. Start from the published numbers.</b> Gross profit is revenue minus costs, so its change is the change in revenue minus the change in costs:</p>
+  ${e(`G${s1} − G${s0} = (R${s1} − R${s0}) − (I${s1} − I${s0})`)}
+  ${e(`${B(r.G1)} − ${B(r.G0)} = (${B(r.R1)} − ${B(r.R0)}) − (${B(r.I1)} − ${B(r.I0)}) &nbsp;⇒&nbsp; ${SB(r.tot)} = ${SB(r.R1-r.R0)} − ${SB(r.I1-r.I0)}`)}
+  <p><b>Step 2. Turn each dollar change into a growth rate times a weight.</b> For any positive series x, the logarithmic mean x̃ = (x${s1} − x${s0}) / ln(x${s1}/x${s0}) makes this hold exactly, with no interaction term:</p>
+  ${e(`x${s1} − x${s0} = x̃ · ln(x${s1}/x${s0})`)}
+  <p>The log mean sits between x${s0} and x${s1}. Here R̃ = ${B(r.LR)} and Ĩ = ${B(r.LI)}, so ΔR = R̃·ln(R${s1}/R${s0}) and ΔI = Ĩ·ln(I${s1}/I${s0}).</p>
+  <p><b>Step 3. Split each growth rate into price and quantity.</b> Nominal value is price times quantity, so in logs nominal growth is price growth plus quantity growth. Define the log changes p = ln(P${s1}/P${s0}) = ${P(r.p)}, q = ln(Q${s1}/Q${s0}) = ${P(r.q)}, p<sub>I</sub> = ${P(r.pi)}, q<sub>I</sub> = ${P(r.qi)}. Because BEA chains its indexes, the identity is not quite exact, so keep the gap e:</p>
+  ${e(`ln(R${s1}/R${s0}) = p + q + e<sub>R</sub> &nbsp;&nbsp; ln(I${s1}/I${s0}) = p<sub>I</sub> + q<sub>I</sub> + e<sub>I</sub>`)}
+  <p>Here e<sub>R</sub> = ${P(r.eR)} and e<sub>I</sub> = ${P(r.eI)}: index drift, not economics.</p>
+  <p><b>Step 4. Substitute into Step 1.</b> This is the "Revenue minus costs" view:</p>
+  ${e(`ΔG = R̃·p + R̃·q − Ĩ·p<sub>I</sub> − Ĩ·q<sub>I</sub> + (R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>)`)}
+  ${e(`${SB(r.tot)} = ${SB(r.rp)} + ${SB(r.rq)} − ${B(r.ip)} − ${B(r.iq)} + (${f1(r.res,1)})`)}
+  <p><b>Step 5. Regroup into what drives profit.</b> Add and subtract Ĩ·p in the price terms and Ĩ·q in the quantity terms, and write G̃ = R̃ − Ĩ = ${B(r.LG)}:</p>
+  ${e(`R̃·p − Ĩ·p<sub>I</sub> = (R̃ − Ĩ)·p + Ĩ·(p − p<sub>I</sub>) = G̃·p + Ĩ·(p − p<sub>I</sub>)`)}
+  ${e(`R̃·q − Ĩ·q<sub>I</sub> = G̃·q + Ĩ·(q − q<sub>I</sub>)`)}
+  <p>So the published change splits exactly into four sources plus the index residual:</p>
+  ${e(`G${s1} − G${s0} = G̃·q + G̃·p + Ĩ·(p − p<sub>I</sub>) + Ĩ·(q − q<sub>I</sub>) + (R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>)`)}
+  <table><thead><tr><th>Source</th><th>Term</th><th>Plugged in</th><th class="n">$B SAAR</th></tr></thead><tbody>
+  ${row('Volume: selling more at the old margin','G̃·q',`${B(r.LG)} × ${P(r.q)}`,SB(r.vol))}
+  ${row('Output price: charging more on the profit base','G̃·p',`${B(r.LG)} × ${P(r.p)}`,SB(r.outp))}
+  ${row('Price spread: output prices vs input prices, on the cost base','Ĩ·(p − p<sub>I</sub>)',`${B(r.LI)} × (${P(r.p)} − ${P(r.pi)})`,SB(r.spr))}
+  ${row('Input efficiency: output vs inputs used, on the cost base','Ĩ·(q − q<sub>I</sub>)',`${B(r.LI)} × (${P(r.q)} − ${P(r.qi)})`,SB(r.eff))}
+  ${row('Residual: chain-index drift','R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>',`${B(r.LR)} × ${P(r.eR)} − ${B(r.LI)} × ${P(r.eI)}`,f1(r.res,1))}
+  ${row('Published change (Step 1)','G<sub>t</sub> − G<sub>t−k</sub>',`${B(r.G1)} − ${B(r.G0)}`,SB(r.tot),'tot')}
+  </tbody></table>
+  <p><b>Caveats.</b> Input efficiency is real output per unit of real intermediate input; it rises with productivity, outsourcing and input substitution, and is not sales volume. BEA derives quantities by deflating nominal values, so an error in a price index moves the price spread and input efficiency in opposite directions; read the two together. Gross profit is value added, which still contains employee compensation.</p>
+`}
+function c2(){
+  const[a,b]=win();let R=leaves().map(o=>({o,r:bridge(o,a,b)})).filter(x=>x.r);
+  R.sort((x,y)=>Math.abs(y.r[SORT])-Math.abs(x.r[SORT]));R=R.slice(0,TOPN).sort((x,y)=>x.r[SORT]-y.r[SORT]);
+  const ys=R.map(x=>sname(x.o.name));
+  const tr=SRC.map(([k,n,c])=>({type:'bar',orientation:'h',name:n,y:ys,x:R.map(x=>x.r[k]),marker:{color:css(c),line:{color:css('--bg'),width:1.5}},customdata:R.map(x=>x.o.name),hovertemplate:`<b>%{customdata}</b><br>${n}: %{x:,.1f} $B<extra></extra>`}));
+  tr.push({type:'scatter',mode:'markers',y:ys,x:R.map(x=>x.r.tot),marker:{size:9,color:css('--ink'),symbol:'diamond',line:{color:css('--bg'),width:1.5}},name:'Total change',customdata:R.map(x=>[x.o.name,(x.r.tot/x.r.G0*100).toFixed(1)]),hovertemplate:'<b>%{customdata[0]}</b><br>Total %{x:,.1f} $B (%{customdata[1]}%)<extra></extra>'});
+  $('#c2').style.height=Math.max(420,R.length*24+90)+'px';
+  Plotly.react('c2',tr,lay({barmode:'relative',bargap:.25,showlegend:true,legend:{orientation:'h',y:1.0,yanchor:'bottom',x:0},xaxis:{t:'$ billions, SAAR',tickformat:',.0f'},yaxis:{tickfont:{size:12.5,color:css('--ink')}},margin:{l:10,r:16,t:40,b:10}}),cfg);
+  const sn={tot:'total change',vol:'volume',outp:'output price',spr:'price spread',eff:'input efficiency'}[SORT];
+  $('#d2').innerHTML=`Change in gross profit by industry, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · $ billions, SAAR · ${TOPN<70?'largest 20 by':'all '+leaves().length+', ranked by'} ${sn}</span>`;
+  const all=leaves().map(o=>({o,r:bridge(o,a,b)})).filter(x=>x.r).sort((x,y)=>y.r.tot-x.r.tot),pos=all.filter(x=>x.r.tot>0),ps=pos.reduce((s,x)=>s+x.r.tot,0),t5=pos.slice(0,5).reduce((s,x)=>s+x.r.tot,0);}
+function c3(){
+  const[a,b]=win(),R=leaves().map(o=>{const r=bridge(o,a,b);if(!r||!(r.G0>0))return null;return{o,r,x:r.eff/r.G0*100,y:r.spr/r.G0*100}}).filter(Boolean);
+  const k=34/Math.sqrt(4000),dia=g=>Math.max(7,k*Math.sqrt(Math.max(g,0)));
+  const qn=(arr,q)=>{const v=arr.slice().sort((m,n)=>m-n);return v[Math.floor(q*(v.length-1))]};
+  const lim=Math.max(1,qn(R.map(z=>Math.max(Math.abs(z.x),Math.abs(z.y))),.92))*1.15;
+  const x0=-lim,x1=lim,y0=-lim,y1=lim;
+  R.forEach(z=>{z.off=Math.abs(z.x)>lim||Math.abs(z.y)>lim;const f=z.off?lim*.97/Math.max(Math.abs(z.x),Math.abs(z.y)):1;z.px=z.x*f;z.py=z.y*f});
+  const span=2*lim,step=[.25,.5,1,2,2.5,5,10,20,25,50].find(v=>span/v<=5)||50,lines=[],ann=[];
+  for(let c=Math.ceil((x0+y0)/step)*step;c<=x1+y1+1e-9;c+=step){
+    const lo=Math.max(x0,c-y1),hi=Math.min(x1,c-y0);if(hi-lo<span*.05)continue;
+    lines.push({type:'scatter',mode:'lines',x:[lo,hi],y:[c-lo,c-hi],hoverinfo:'skip',line:{color:css(Math.abs(c)<1e-9?'--mute':'--rule'),width:Math.abs(c)<1e-9?1.6:1,dash:'dash'},showlegend:false});
+    ann.push({x:hi,y:c-hi,text:(Math.abs(c)<1e-9?'0':f1(c,step<1?2:step<2.5?0:1).replace('.0',''))+' pts',showarrow:false,xanchor:'left',yanchor:hi<x1-1e-9?'bottom':'top',xshift:hi<x1-1e-9?6:3,yshift:hi<x1-1e-9?4:0,font:{size:11,color:css('--mute')}})}
+  const bigL=R.slice().sort((m,n)=>Math.hypot(n.x,n.y)-Math.hypot(m.x,m.y)).slice(0,8),big=new Set(bigL.map(z=>z.o.id)),rk=new Map(bigL.slice().sort((m,n)=>n.py-m.py).map((z,i)=>[z.o.id,i]));
+  const tr=SEC.map(([sc,n,c])=>{const S=R.filter(z=>z.o.sector===sc);return{type:'scatter',mode:'markers+text',name:n,x:S.map(z=>z.px),y:S.map(z=>z.py),
+    text:S.map(z=>big.has(z.o.id)?sname(z.o.name):''),textposition:S.map(z=>{const v=rk.get(z.o.id)%2?'bottom':'top',f=(z.px-x0)/(x1-x0);return v+(f<.3?' right':f>.7?' left':' center')}),textfont:{size:11.5,color:css('--ink')},cliponaxis:false,
+    customdata:S.map(z=>[z.o.name,z.y.toFixed(1),z.x.toFixed(1),f1(z.r.tot/z.r.G0*100),usd(z.r.G1),z.o.id,usd(z.r.spr),usd(z.r.eff)]),
+    hovertemplate:'<b>%{customdata[0]}</b><br>Price spread: %{customdata[1]} pts (%{customdata[6]})<br>Input efficiency: %{customdata[2]} pts (%{customdata[7]})<br>Total gross-profit growth: %{customdata[3]}%<br>Gross profit %{customdata[4]}<extra></extra>',
+    marker:{size:S.map(z=>dia(z.r.G1)),symbol:S.map(z=>z.off?'triangle-up':'circle'),color:css(c),opacity:.8,line:{color:css('--bg'),width:1.5}}}});
+  Plotly.react('c3',[...lines,...tr],lay({showlegend:true,legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0,font:{size:13}},annotations:ann,hovermode:'closest',
+    xaxis:{t:'← less efficient    Input efficiency, pts of gross-profit growth    more efficient →',range:[x0,x1],zeroline:true,constrain:'domain'},yaxis:{t:'Price spread, pts of gross-profit growth',range:[y0,y1],scaleanchor:'x',constrain:'domain',zeroline:true},margin:{l:10,r:44,t:40,b:10}}),cfg);
+  $('#d3').innerHTML=`Price spread vs input efficiency, ${esc(qlab(a))} → ${esc(qlab(b))} <span>(k = ${b-a} quarters) · points of gross-profit growth (% of ${esc(qlab(a))} gross profit) · click a bubble to load it in section 1</span>`;
+  $('#szkey').innerHTML='<span style="align-self:center">Bubble area = gross profit at end of window, SAAR:</span>'+[50,500,2000].map(v=>`<span><i style="width:${dia(v)}px;height:${dia(v)}px"></i>${v>=1000?'$'+v/1000+'T':'$'+v+'B'}</span>`).join('');
+  const n=f=>R.filter(f).length,off=R.filter(z=>z.off);
+  const el=$('#c3');el.removeAllListeners&&el.removeAllListeners('plotly_click');el.on('plotly_click',ev=>{const p=ev.points[0];if(p&&p.customdata){$('#pick').value=p.customdata[5];c1();$('#f1').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}})}
+function series(o){const out=[];for(let t=4;t<D.dates.length;t++){const r=bridge(o,t-4,t);if(r)out.push({t,r})}return out}
+function drawAll(){$('#win').textContent=wtxt();document.querySelectorAll('.wst').forEach(e=>e.textContent=qlab(S0));document.querySelectorAll('.last').forEach(e=>e.textContent=qlab(D.dates.length-1));document.querySelectorAll('.built').forEach(e=>e.textContent=(D.built_utc||'').replace('T',' ').replace('Z',' UTC'));document.querySelectorAll('.first').forEach(e=>e.textContent=qlab(0));document.querySelectorAll('.nind').forEach(e=>e.textContent=leaves().length);c1();c2();c3()}
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+seg('#hz',b=>{K=+b.dataset.k;S0=Math.max(0,E-K);syncSel();drawAll()});
+seg('#v1',b=>{V1=b.dataset.v;c1()});
+seg('#sortby',b=>{SORT=b.dataset.k;c2()});
+seg('#topn',b=>{TOPN=+b.dataset.n;c2()});
+$('#endq').addEventListener('change',()=>{E=+$('#endq').value;if(S0>=E)S0=Math.max(0,E-1);syncSel();drawAll()});
+$('#stq').addEventListener('change',()=>{S0=+$('#stq').value;if(S0>=E)E=Math.min(D.dates.length-1,S0+1);syncSel();drawAll()});
+$('#pick').addEventListener('change',()=>{c1()});
+function syncSel(){const o=(lo,hi)=>D.dates.map((d,i)=>i>=lo&&i<=hi?`<option value="${i}">${esc(qlab(i))}</option>`:'').reverse().join('');
+  $('#stq').innerHTML=o(0,D.dates.length-2);$('#endq').innerHTML=o(1,D.dates.length-1);$('#stq').value=S0;$('#endq').value=E;
+  $('#hz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',(+x.dataset.k===E-S0)||(x.dataset.k==='999'&&S0===0)))}
+const mo=new MutationObserver(()=>D&&drawAll());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;E=D.dates.length-1;S0=0;syncSel();
+  const opts=[...D.ind].sort((a,b)=>a.id==='All'?-1:b.id==='All'?1:a.name.localeCompare(b.name));
+  $('#pick').innerHTML=opts.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('');$('#pick').value='All';
+  drawAll()}).catch(err=>{$('#tiles').textContent='Could not load the data file: '+err.message});
+}
+</script>
+</body>
+</html>
