@@ -104,24 +104,28 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color||'#888'};
 let D=null,K=4,E=0,S0=0,TOPN=20,SORT='tot';
-const SRC=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4'],['res','Residual','--c5']];
+const SRC=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4']];
 const SEC=[['Goods','Goods-producing','--g1'],['Services','Private services','--g2'],['Government','Government','--g3']];
 const qlab=i=>D.dates[i].replace('Q',' Q');
 const f1=(v,d=1)=>v==null||!isFinite(v)?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
 const usd=v=>(v<0?'−$':'$')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2)+'T':Math.abs(v).toFixed(0)+'B');
 const sname=n=>n.length>30?n.split(/,| and /)[0]:n;
 function win(){return[S0,E]}
-const lm=(x,y)=>Math.abs(x-y)<1e-9*Math.abs(x)?x:(y-x)/Math.log(y/x);
+// Growth-rate decomposition (Mike's ContributionsAttributions workbook):
+// sums: share at t-k x % change; products: own % change plus a share of the
+// joint term, split by each factor's share of ln(level) at t-k.
+function split(V0,V1,P0,P1){ // V = P x X, X = V/P (real value). Returns contributions to %dV.
+  const gV=V1/V0-1,gP=P1/P0-1,gX=(V1/P1)/(V0/P0)-1,J=gP*gX,sP=Math.log(P0)/Math.log(V0);
+  return{gV,gP,gX,J,sP,sX:1-sP,cP:gP+J*sP,cX:gX+J*(1-sP)}}
 function bridge(o,a,b){
-  const l=(k)=>Math.log(o[k][b]/o[k][a]);
-  const G0=o.GrossValueAdded[a]/1000,I0=o.IntInputs[a]/1000,R0=o.GrossOutput[a]/1000,I1=o.IntInputs[b]/1000,R1=o.GrossOutput[b]/1000;
-  const p=l('GrossOutput_P'),q=l('GrossOutput_Q'),pi=l('IntInputs_P'),qi=l('IntInputs_Q');
-  if(![p,q,pi,qi,G0,I0,I1,R1].every(isFinite))return null;
-  const LR=lm(R0,R1),LI=lm(I0,I1),LG=LR-LI;
-  const r={vol:LG*q,outp:LG*p,spr:LI*(p-pi),eff:LI*(q-qi),p,q,pi,qi,LR,LI,LG,R0,R1,I0,I1,rp:LR*p,rq:LR*q,ip:LI*pi,iq:LI*qi};
-  r.eR=Math.log(R1/R0)-p-q;r.eI=Math.log(I1/I0)-pi-qi;
-  r.tot=o.GrossValueAdded[b]/1000-G0;r.res=r.tot-(r.vol+r.outp+r.spr+r.eff);r.G0=G0;
-  const Ls=lm(I0/R0,I1/R1);r.mP=Ls*(p-pi)*100;r.mE=Ls*(q-qi)*100;r.m0=G0/R0*100;r.m1=o.GrossValueAdded[b]/o.GrossOutput[b]*100;r.dm=r.m1-r.m0;r.G1=o.GrossValueAdded[b]/1000;
+  const G=o.GrossValueAdded,R=o.GrossOutput,I=o.IntInputs,P=o.GrossOutput_P,PI=o.IntInputs_P;
+  if(![G[a],G[b],R[a],R[b],I[a],I[b],P[a],P[b],PI[a],PI[b]].every(v=>v!=null&&isFinite(v))||!(R[a]>0&&I[a]>0&&R[b]>0&&I[b]>0))return null;
+  const G0=G[a]/1000,G1=G[b]/1000,R0=R[a]/1000,R1=R[b]/1000,I0=I[a]/1000,I1=I[b]/1000;
+  const sr=split(R[a],R[b],P[a],P[b]),si=split(I[a],I[b],PI[a],PI[b]);
+  const r={G0,G1,R0,R1,I0,I1,sr,si,tot:G1-G0,
+    vol:G0*sr.cX,outp:G0*sr.cP,spr:I0*(sr.cP-si.cP),eff:I0*(sr.cX-si.cX),
+    rp:R0*sr.cP,rq:R0*sr.cX,ip:I0*si.cP,iq:I0*si.cX};
+  r.res=r.tot-(r.vol+r.outp+r.spr+r.eff); // BEA rounding only: G = R - I to within $0.1B
   return r}
 const cfg={displaylogo:false,responsive:true,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d']};
 function lay(x){const ink=css('--ink'),mute=css('--mute'),grid=css('--grid');
@@ -149,7 +153,7 @@ function c1(){
     cu:'The path of the bridge across the window: each bar is the change in gross profit from '+qlab(a)+' to that quarter, split by source, so the last bar equals the waterfall. The line is the total change.'};
   let tr,L;
   if(V1==='wf'){
-    const steps=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4'],['res','Residual','--c5']];
+    const steps=[['vol','Volume','--c1'],['outp','Output price','--c2'],['spr','Price spread','--c3'],['eff','Input efficiency','--c4']];
     let run=r.G0;const xs=['Gross profit<br>'+qlab(a)],base=[0],ys=[r.G0],cols=[css('--mute')],txt=[usd(r.G0)];
     for(const[k,n,c] of steps){const v=r[k];xs.push(n);base.push(v>=0?run:run+v);ys.push(Math.abs(v));cols.push(css(c));txt.push((v>=0?'+':'−')+usd(Math.abs(v)).replace('$','$'));run+=v}
     xs.push('Gross profit<br>'+qlab(b));base.push(0);ys.push(r.G1);cols.push(css('--ink'));txt.push(usd(r.G1));
@@ -157,24 +161,22 @@ function c1(){
     tr=[{type:'bar',x:xs,y:ys,base,marker:{color:cols,line:{color:bg,width:2}},text:txt,textposition:'outside',cliponaxis:false,textfont:{size:13,color:css('--ink')},hovertemplate:'%{x}: %{text}<extra></extra>'}];
     L=lay({bargap:.35,xaxis:{tickfont:{size:13,color:css('--ink')}},yaxis:{t:'Gross profit, $ billions SAAR',range:[lo,hi],tickformat:',.0f'},margin:{l:10,r:16,t:16,b:10}});
   }else if(V1==='rc'){
-    const rows=[['Revenue: output prices',r.rp,'--c2',1],['Revenue: output volume',r.rq,'--c1',1],['Costs: input prices',-r.ip,'--c2',.45],['Costs: input volume',-r.iq,'--c1',.45],['Residual',r.tot-(r.rp+r.rq-r.ip-r.iq),'--c5',1],['Gross profit change',r.tot,'--ink',1]];
+    const rows=[['Revenue: output prices',r.rp,'--c2',1],['Revenue: output volume',r.rq,'--c1',1],['Costs: input prices',-r.ip,'--c2',.45],['Costs: input volume',-r.iq,'--c1',.45],['Gross profit change',r.tot,'--ink',1]];
     tr=[{type:'bar',orientation:'h',y:rows.map(x=>x[0]),x:rows.map(x=>x[1]),marker:{color:rows.map(x=>css(x[2])),opacity:1,line:{color:bg,width:2},pattern:{shape:rows.map(x=>x[3]<1?'/':''),fgcolor:bg,size:7}},text:rows.map(x=>(x[1]>=0?'+':'−')+usd(Math.abs(x[1]))),textposition:'outside',cliponaxis:false,hovertemplate:'%{y}: %{text}<extra></extra>'}];
     L=lay({bargap:.3,yaxis:{autorange:'reversed',tickfont:{size:13,color:css('--ink')}},xaxis:{t:'$ billions SAAR, '+W,zeroline:true,range:(()=>{const v=rows.map(x=>x[1]),lo=Math.min(0,...v),hi=Math.max(0,...v),w=hi-lo;return[lo-w*.16,hi+w*.12]})()},margin:{l:10,r:20,t:10,b:10}});
   }else if(V1==='sb'){
     tr=SRC.map(([k,n,c])=>({type:'bar',orientation:'h',name:n,y:['All industries'],x:[r[k]],marker:{color:css(c),line:{color:bg,width:2}},hovertemplate:`<b>${n}</b><br>${usd(r[k])}<extra></extra>`,
       text:[Math.abs(r[k])/Math.abs(r.tot)>.08?`${n}<br>${usd(r[k])}`:''],textposition:'inside',insidetextanchor:'middle',textfont:{color:'#fff',size:12}}));
-    tr.push({type:'scatter',mode:'markers+text',y:['All industries'],x:[r.tot],marker:{size:13,color:css('--ink'),symbol:'diamond',line:{color:bg,width:2}},text:['Total '+usd(r.tot)+' (residual '+usd(r.res)+')'],textposition:'top center',hovertemplate:`Total change ${usd(r.tot)}<extra></extra>`,cliponaxis:false});
+    tr.push({type:'scatter',mode:'markers+text',y:['All industries'],x:[r.tot],marker:{size:13,color:css('--ink'),symbol:'diamond',line:{color:bg,width:2}},text:['Total '+usd(r.tot)],textposition:'top center',hovertemplate:`Total change ${usd(r.tot)}<extra></extra>`,cliponaxis:false});
     L=lay({barmode:'relative',margin:{l:10,r:16,t:40,b:10},xaxis:{t:'Change in gross profit, $ billions SAAR, '+W,zeroline:true},yaxis:{showticklabels:false}});
   }else if(V1==='sk'){
-    const res=r.tot-(r.rp+r.rq-r.ip-r.iq);
     const src=[],use=[];
     const add=(v,posN,negN,c,side)=>{if(Math.abs(v)<1e-6)return;(side==='in')===(v>0)?src.push([v>0?posN:negN,Math.abs(v),c]):use.push([v>0?posN:negN,Math.abs(v),c])};
     add(r.rp,'Higher output prices','Lower output prices','--c2','in');
     add(r.rq,'More output volume','Less output volume','--c1','in');
     add(r.ip,'Absorbed by higher input prices','Saved: lower input prices','--c2','out');
     add(r.iq,'Absorbed by more inputs','Saved: fewer inputs','--c1','out');
-    add(r.tot,'Kept as gross profit','Gross profit fell','--ink','out');
-    add(res,'Residual (index drift)','Residual (index drift, negative)','--c5','in');
+    add(r.rp+r.rq-r.ip-r.iq,'Kept as gross profit','Gross profit fell','--ink','out');
     const mid=src.reduce((t,x)=>t+x[1],0),nodes=[...src.map(x=>x[0]),'Net revenue change<br>'+usd(mid),...use.map(x=>x[0])],M=src.length;
     const hex=(c,a)=>{const m=css(c).match(/\d+/g);return m?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
     const lab=nodes.map((n,i)=>i<M?`${n}  ${usd(src[i][1])}`:i===M?n:`${n}  ${usd(use[i-M-1][1])}`);
@@ -202,36 +204,39 @@ function c1(){
   const parts=SRC.slice(0,4).map(([k,n])=>[n,r[k]]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
   math(r,a,b)}
 function math(r,a,b){
-  const t0=qlab(a),t1=qlab(b),Ls=lm(r.I0/r.R0,r.I1/r.R1),k=b-a;
-  const row=(n,f,num,v,cls='')=>`<tr class="${cls}"><td>${n}</td><td>${f}</td><td>${num}</td><td class="n">${v}</td></tr>`;
-  const P=v=>(v<0?'−':'')+Math.abs(v*100).toFixed(3)+'%',SB=v=>(v>0?'+':v<0?'−':'')+B(Math.abs(v)),e=x=>`<p class="eq">${x}</p>`,s1='<sub>t</sub>',s0='<sub>t−k</sub>';
+  const t0=qlab(a),t1=qlab(b),k=b-a,sr=r.sr,si=r.si,wR=r.R0/r.G0,wI=r.I0/r.G0;
+  const row=(n,f,num,pt,v,cls='')=>`<tr class="${cls}"><td>${n}</td><td>${f}</td><td>${num}</td><td class="n">${pt}</td><td class="n">${v}</td></tr>`;
+  const P=v=>(v<0?'−':'')+Math.abs(v*100).toFixed(2)+'%',Pt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(2),SB=v=>(v>0?'+':v<0?'−':'')+B(Math.abs(v)),x2=v=>v.toFixed(3),e=x=>`<p class="eq">${x}</p>`,s1='<sub>t</sub>',s0='<sub>t−k</sub>';
+  const PO='P<sup>O</sup>',QO='Q<sup>O</sup>',PI='P<sup>I</sup>',QI='Q<sup>I</sup>',c=(x,y)=>`c<sup>${x}</sup><sub>${y}</sub>`,sO='s<sup>O</sup>',sI='s<sup>I</sup>';
+  const wO=`(GO/Π)${s0}`,wC=`(COGS/Π)${s0}`;
   $('#math').innerHTML=`<h3>The math: from the published change to the four sources (${esc(SEL().id==='All'?'all industries':SEL().name)}, ${esc(t0)} to ${esc(t1)})</h3>
-  <p>Notation. R = revenue (gross output), I = costs (intermediate inputs), G = R − I = gross profit (value added), all in $ billions at annual rates. Subscript t is the end of the window (${esc(t1)}) and t−k its start (${esc(t0)}), k = ${k} quarter${k>1?'s':''} earlier. Every step below holds for any k. P and Q are BEA's chain-type price and quantity indexes for gross output, P<sup>I</sup> and Q<sup>I</sup> for intermediate inputs.</p>
-  <p><b>Step 1. Start from the published numbers.</b> Gross profit is revenue minus costs, so its change is the change in revenue minus the change in costs:</p>
-  ${e(`G${s1} − G${s0} = (R${s1} − R${s0}) − (I${s1} − I${s0})`)}
-  ${e(`${B(r.G1)} − ${B(r.G0)} = (${B(r.R1)} − ${B(r.R0)}) − (${B(r.I1)} − ${B(r.I0)}) &nbsp;⇒&nbsp; ${SB(r.tot)} = ${SB(r.R1-r.R0)} − ${SB(r.I1-r.I0)}`)}
-  <p><b>Step 2. Turn each dollar change into a growth rate times a weight.</b> For any positive series x, the logarithmic mean x̃ = (x${s1} − x${s0}) / ln(x${s1}/x${s0}) makes this hold exactly, with no interaction term:</p>
-  ${e(`x${s1} − x${s0} = x̃ · ln(x${s1}/x${s0})`)}
-  <p>The log mean sits between x${s0} and x${s1}. Here R̃ = ${B(r.LR)} and Ĩ = ${B(r.LI)}, so ΔR = R̃·ln(R${s1}/R${s0}) and ΔI = Ĩ·ln(I${s1}/I${s0}).</p>
-  <p><b>Step 3. Split each growth rate into price and quantity.</b> Nominal value is price times quantity, so in logs nominal growth is price growth plus quantity growth. Define the log changes p = ln(P${s1}/P${s0}) = ${P(r.p)}, q = ln(Q${s1}/Q${s0}) = ${P(r.q)}, p<sub>I</sub> = ${P(r.pi)}, q<sub>I</sub> = ${P(r.qi)}. Because BEA chains its indexes, the identity is not quite exact, so keep the gap e:</p>
-  ${e(`ln(R${s1}/R${s0}) = p + q + e<sub>R</sub> &nbsp;&nbsp; ln(I${s1}/I${s0}) = p<sub>I</sub> + q<sub>I</sub> + e<sub>I</sub>`)}
-  <p>Here e<sub>R</sub> = ${P(r.eR)} and e<sub>I</sub> = ${P(r.eI)}: index drift, not economics.</p>
-  <p><b>Step 4. Substitute into Step 1.</b> This is the "Revenue minus costs" view:</p>
-  ${e(`ΔG = R̃·p + R̃·q − Ĩ·p<sub>I</sub> − Ĩ·q<sub>I</sub> + (R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>)`)}
-  ${e(`${SB(r.tot)} = ${SB(r.rp)} + ${SB(r.rq)} − ${B(r.ip)} − ${B(r.iq)} + (${f1(r.res,1)})`)}
-  <p><b>Step 5. Regroup into what drives profit.</b> Add and subtract Ĩ·p in the price terms and Ĩ·q in the quantity terms, and write G̃ = R̃ − Ĩ = ${B(r.LG)}:</p>
-  ${e(`R̃·p − Ĩ·p<sub>I</sub> = (R̃ − Ĩ)·p + Ĩ·(p − p<sub>I</sub>) = G̃·p + Ĩ·(p − p<sub>I</sub>)`)}
-  ${e(`R̃·q − Ĩ·q<sub>I</sub> = G̃·q + Ĩ·(q − q<sub>I</sub>)`)}
-  <p>So the published change splits exactly into four sources plus the index residual:</p>
-  ${e(`G${s1} − G${s0} = G̃·q + G̃·p + Ĩ·(p − p<sub>I</sub>) + Ĩ·(q − q<sub>I</sub>) + (R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>)`)}
-  <table><thead><tr><th>Source</th><th>Term</th><th>Plugged in</th><th class="n">$B SAAR</th></tr></thead><tbody>
-  ${row('Volume: selling more at the old margin','G̃·q',`${B(r.LG)} × ${P(r.q)}`,SB(r.vol))}
-  ${row('Output price: charging more on the profit base','G̃·p',`${B(r.LG)} × ${P(r.p)}`,SB(r.outp))}
-  ${row('Price spread: output prices vs input prices, on the cost base','Ĩ·(p − p<sub>I</sub>)',`${B(r.LI)} × (${P(r.p)} − ${P(r.pi)})`,SB(r.spr))}
-  ${row('Input efficiency: output vs inputs used, on the cost base','Ĩ·(q − q<sub>I</sub>)',`${B(r.LI)} × (${P(r.q)} − ${P(r.qi)})`,SB(r.eff))}
-  ${row('Residual: chain-index drift','R̃·e<sub>R</sub> − Ĩ·e<sub>I</sub>',`${B(r.LR)} × ${P(r.eR)} − ${B(r.LI)} × ${P(r.eI)}`,f1(r.res,1))}
-  ${row('Published change (Step 1)','G<sub>t</sub> − G<sub>t−k</sub>',`${B(r.G1)} − ${B(r.G0)}`,SB(r.tot),'tot')}
+  <p>Notation. Gross profit is revenue minus cost of goods sold:</p>
+  ${e(`Π = GO − COGS = ${PO}·${QO} − ${PI}·${QI}`)}
+  <p>GO is gross output (revenue), COGS is intermediate inputs, and Π is value added, all in $ billions at annual rates. ${PO} and ${PI} are BEA's chain-type price indexes for output and inputs (2017 = 100); ${QO} = GO/${PO} and ${QI} = COGS/${PI} are real output and real inputs, so both products hold exactly. Subscript t is the end of the window (${esc(t1)}) and t−k its start (${esc(t0)}), k = ${k} quarter${k>1?'s':''} earlier. %Δx = x${s1}/x${s0} − 1.</p>
+  <p><b>Step 1. The published change, as a growth rate.</b></p>
+  ${e(`%ΔΠ = (Π${s1} − Π${s0}) / Π${s0} = (${B(r.G1)} − ${B(r.G0)}) / ${B(r.G0)} = ${P(r.tot/r.G0)}`)}
+  <p><b>Step 2. Π is a difference, so its growth is each part's share at t−k times its growth.</b> The shares are ${wO} = ${x2(wR)} and ${wC} = ${x2(wI)}:</p>
+  ${e(`%ΔΠ = ${wO}·%ΔGO − ${wC}·%ΔCOGS = ${x2(wR)} × ${P(sr.gV)} − ${x2(wI)} × ${P(si.gV)}`)}
+  <p><b>Step 3. GO and COGS are products, so split each growth rate into price, quantity and their joint term.</b></p>
+  ${e(`%ΔGO = %Δ${PO} + %Δ${QO} + %Δ${PO}·%Δ${QO} = ${P(sr.gP)} + ${P(sr.gX)} + ${P(sr.J)}`)}
+  ${e(`%ΔCOGS = %Δ${PI} + %Δ${QI} + %Δ${PI}·%Δ${QI} = ${P(si.gP)} + ${P(si.gX)} + ${P(si.J)}`)}
+  <p>The joint term is shared out by each factor's share of ln(level) at t−k: price gets ${sO} = ln ${PO}${s0} / ln GO${s0} and quantity gets 1 − ${sO} (GO in $ millions, as BEA publishes it); likewise ${sI} for COGS. Here ${sO} = ${x2(sr.sP)} and ${sI} = ${x2(si.sP)}. The contributions are</p>
+  ${e(`${c('O','P')} = %Δ${PO} + ${sO}·%Δ${PO}·%Δ${QO} = ${P(sr.cP)} &nbsp;&nbsp; ${c('O','Q')} = %Δ${QO} + (1 − ${sO})·%Δ${PO}·%Δ${QO} = ${P(sr.cX)}`)}
+  ${e(`${c('I','P')} = %Δ${PI} + ${sI}·%Δ${PI}·%Δ${QI} = ${P(si.cP)} &nbsp;&nbsp; ${c('I','Q')} = %Δ${QI} + (1 − ${sI})·%Δ${PI}·%Δ${QI} = ${P(si.cX)}`)}
+  <p>with ${c('O','P')} + ${c('O','Q')} = %ΔGO and ${c('I','P')} + ${c('I','Q')} = %ΔCOGS exactly.</p>
+  <p><b>Step 4. Substitute into Step 2.</b> This is the "Revenue minus costs" view:</p>
+  ${e(`%ΔΠ = ${wO}·${c('O','P')} + ${wO}·${c('O','Q')} − ${wC}·${c('I','P')} − ${wC}·${c('I','Q')}`)}
+  <p><b>Step 5. Regroup into what drives profit.</b> Because Π = GO − COGS, ${wO} = 1 + ${wC}. So</p>
+  ${e(`%ΔΠ = ${c('O','Q')} + ${c('O','P')} + ${wC}·(${c('O','P')} − ${c('I','P')}) + ${wC}·(${c('O','Q')} − ${c('I','Q')})`)}
+  <p>Multiplying every term by Π${s0} gives the same split in dollars, which is what the charts show.</p>
+  <table><thead><tr><th>Source</th><th>Term</th><th>Plugged in</th><th class="n">pts of %ΔΠ</th><th class="n">$B SAAR</th></tr></thead><tbody>
+  ${row('Volume',c('O','Q'),P(sr.cX),Pt(r.vol/r.G0),SB(r.vol))}
+  ${row('Output price',c('O','P'),P(sr.cP),Pt(r.outp/r.G0),SB(r.outp))}
+  ${row('Price spread: output vs input prices, on the cost base',`${wC}·(${c('O','P')} − ${c('I','P')})`,`${x2(wI)} × (${P(sr.cP)} − ${P(si.cP)})`,Pt(r.spr/r.G0),SB(r.spr))}
+  ${row('Input efficiency: output vs inputs used, on the cost base',`${wC}·(${c('O','Q')} − ${c('I','Q')})`,`${x2(wI)} × (${P(sr.cX)} − ${P(si.cX)})`,Pt(r.eff/r.G0),SB(r.eff))}
+  ${row('Published change (Step 1)','%ΔΠ',`(${B(r.G1)} − ${B(r.G0)}) / ${B(r.G0)}`,Pt(r.tot/r.G0),SB(r.tot),'tot')}
   </tbody></table>
+  <p>The four sources add up to the published change exactly, apart from BEA rounding (BEA publishes Π, GO and COGS separately, so Π and GO − COGS can differ by a few hundred million dollars; here ${f1(r.res,2)} $B).</p>
   <p><b>Caveats.</b> Input efficiency is real output per unit of real intermediate input; it rises with productivity, outsourcing and input substitution, and is not sales volume. BEA derives quantities by deflating nominal values, so an error in a price index moves the price spread and input efficiency in opposite directions; read the two together. Gross profit is value added, which still contains employee compensation.</p>
 `}
 function c2(){
