@@ -4,7 +4,7 @@
     "href": "rates.html",
     "title": "Rates",
     "section": "",
-    "text": "Policy rate, the Treasury curve, mortgage and corporate yields, and the spreads between them. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.",
+    "text": "Policy rate, the Treasury curve, mortgage and corporate yields, and the spreads between them. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.",
     "crumbs": [
       "Rates"
     ]
@@ -124,7 +124,7 @@
     "href": "output.html",
     "title": "Output",
     "section": "",
-    "text": "Activity: GDP and its parts, consumer spending and income, production, investment and housing. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.",
+    "text": "Activity: GDP and its parts, consumer spending and income, production, investment and housing. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.",
     "crumbs": [
       "Output"
     ]
@@ -294,7 +294,7 @@
     "href": "index.html",
     "title": "Macro Chart Book",
     "section": "",
-    "text": "Data: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.\nPick a section to explore. Each card shows the last 10 years of one headline series, with recessions shaded.",
+    "text": "Data: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.\nPick a section to explore. Each card shows the last 10 years of one headline series, with recessions shaded.",
     "crumbs": [
       "Overview"
     ]
@@ -324,7 +324,7 @@
     "href": "cycles.html",
     "title": "Cycles",
     "section": "",
-    "text": "How the US economy moves through recessions and expansions. Episodes are the NBER business-cycle dates since 1948: a recession runs from a peak to the following trough, and an expansion from a trough to the next peak.\nData: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.",
+    "text": "How the US economy moves through recessions and expansions. Episodes are the NBER business-cycle dates since 1948: a recession runs from a peak to the following trough, and an expansion from a trough to the next peak.\nData: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.",
     "crumbs": [
       "Cycles"
     ]
@@ -394,7 +394,7 @@
     "href": "labor.html",
     "title": "Labor",
     "section": "",
-    "text": "Payrolls, unemployment, participation, labor turnover (JOLTS) and jobless claims. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.",
+    "text": "Payrolls, unemployment, participation, labor turnover (JOLTS) and jobless claims. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.",
     "crumbs": [
       "Labor"
     ]
@@ -534,7 +534,7 @@
     "href": "prices.html",
     "title": "Prices",
     "section": "",
-    "text": "Consumer and producer prices, wages, home prices, inflation expectations, the dollar and trade prices. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 15:18 UTC. Shaded bars mark NBER recessions.",
+    "text": "Consumer and producer prices, wages, home prices, inflation expectations, the dollar and trade prices. Each series has tabs for the level, the transformed series the statistics use, sample moments, rolling moments and the ACF/PACF. Use the table to jump to a series.\nData: FRED API, fetched 2026-12-14 10:35 AM EST. Shaded bars mark NBER recessions.",
     "crumbs": [
       "Prices"
     ]
